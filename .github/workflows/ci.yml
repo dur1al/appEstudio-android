@@ -57,7 +57,7 @@ jobs:
 
       - name: Reportes de tests y lint
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reportes
           path: |
@@ -66,7 +66,7 @@ jobs:
           retention-days: 7
 
       - name: APK debug
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-estudio-debug-demo
           path: app/build/outputs/apk/debug/app-debug.apk
