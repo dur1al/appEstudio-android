@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
-## [1.0.0] — Sin publicar
+## [1.0.0] — 2026-11-18
 
 Primera versión de App Estudio. Parte del código de Test OS-10 v1.4.0, una app de un solo temario, y lo convierte en una app de estudio para cualquier materia. El banco de aquella app (OS-10 y CCTV) se publica como ejemplo en `content/examples/os10-cctv/`.
 

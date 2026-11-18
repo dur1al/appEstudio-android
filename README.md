@@ -28,7 +28,11 @@ Para comprobar que el archivo es el mío:
 Get-FileHash .\app-estudio-v1.0.0.apk -Algorithm SHA256     # compáralo con SHA256SUMS.txt de la release
 ```
 
-<!-- Huella SHA-256 del certificado de firma: pendiente hasta la primera release. -->
+Huella SHA-256 del certificado de firma (compárala con `apksigner verify --print-certs`):
+
+```
+2f390e6b98415e71b652bcccce616241526752995538cc99a17e2f0a05795389
+```
 
 ## Qué hace
 
