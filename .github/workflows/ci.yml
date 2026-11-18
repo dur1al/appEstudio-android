@@ -31,7 +31,7 @@ jobs:
 
       # Valida el wrapper (checksum) y cachea dependencias entre ejecuciones
       - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Permisos del wrapper
         run: chmod +x gradlew
