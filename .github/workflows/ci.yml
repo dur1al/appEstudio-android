@@ -24,7 +24,7 @@ jobs:
 
       # gradle/gradle-daemon-jvm.properties pide JetBrains Runtime 21: se instala el mismo
       - name: JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: jetbrains
           java-version: "21"
