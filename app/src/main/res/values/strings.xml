@@ -1,167 +1,82 @@
-<!-- PluralsCandidate ignorado donde la cantidad siempre es > 1 o es "X de Y" (concuerda con Y). -->
+<!--
+    Textos de la interfaz. Ningún texto nombra un temario: los nombres de programas, áreas,
+    lecciones y enlaces vienen del paquete de contenido.
+    app_name y brand_* se generan desde gradle.properties (brand.*): ver app/build.gradle.kts.
+    PluralsCandidate se ignora donde la cantidad es "X de Y" (concuerda con Y).
+-->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Test OS-10</string>
-    <string name="app_subtitle">Certificación OS-10 · Ley 21.659</string>
-    <string name="developer_tag">by dur1al</string>
-    <string name="developer_website">hecho por seguridad.dur1al.cl</string>
-    <string name="developer_url">https://seguridad.dur1al.cl</string>
+    <!-- Marca -->
+    <string name="developer_tag">por %1$s</string>
+    <string name="brand_signature">Hecho por %1$s</string>
+    <string name="brand_signature_link">Abrir el sitio de %1$s</string>
+    <string name="disclaimer_content">Las preguntas son de quien armó este paquete. Contrasta lo importante con la fuente oficial.</string>
+    <string name="feedback_subject">%1$s: comentario</string>
+
+    <!-- Navegación -->
+    <string name="tab_home">Inicio</string>
+    <string name="tab_study">Estudiar</string>
+    <string name="tab_history">Progreso</string>
     <string name="section_practice">Practicar</string>
-    <string name="section_study">Estudio</string>
-    <string name="section_history">Historial</string>
-    <string name="home_study_subtitle">Juegos e información</string>
-    <string name="home_history_subtitle">Tus estadísticas</string>
-    <string name="home_app_title">OS-10 SEGURIDAD</string>
-    <string name="home_app_manual">Manual de Preparación</string>
-    <string name="home_best_streak">Mejor Racha</string>
-    <string name="home_new_law">Nueva Ley</string>
-    <string name="home_new_law_val">Ley 21.659</string>
-    <string name="history_tab_attempts">INTENTOS</string>
-    <string name="history_tab_errors">ERRORES</string>
-    <string name="history_avg_score">Nota Promedio</string>
-    <string name="history_avg_good">¡Vas por buen camino!</string>
-    <string name="history_avg_bad">Necesitas más práctica</string>
-    <string name="history_no_attempts">No has realizado simulacros aún</string>
-    <string name="history_no_errors">¡Excelente! No tienes errores críticos</string>
-    <plurals name="history_failed_times">
-        <item quantity="one">Fallada %1$d vez</item>
-        <item quantity="other">Fallada %1$d veces</item>
-    </plurals>
-    <string name="disclaimer_unofficial">App OS-10 NO OFICIAL. Verifique siempre con fuentes oficiales.</string>
-    <string name="disclaimer_education">El contenido es solo para estudio y podría contener errores.</string>
+    <string name="section_study">Estudiar</string>
+    <string name="section_history">Progreso</string>
 
-    <!-- Modos de Quiz y Examen Oficial -->
-    <string name="mode_short">Repaso</string>
-    <string name="mode_medium">Más Repaso</string>
-    <string name="mode_questions_count" tools:ignore="PluralsCandidate">%1$d preguntas V/F</string>
-    <!-- "Simulacro": la app no es oficial y no debe sugerir lo contrario -->
-    <string name="exam_official_title">Simulacro de examen OS-10</string>
-    <plurals name="exam_question_count">
-        <item quantity="one">%1$d pregunta</item>
-        <item quantity="other">%1$d preguntas</item>
+    <!-- Inicio -->
+    <string name="home_study_subtitle">Áreas, tarjetas y glosario</string>
+    <string name="home_history_subtitle">Notas y áreas débiles</string>
+    <string name="home_best_streak">Mejor racha</string>
+    <string name="home_pass_mark">Para aprobar</string>
+    <string name="home_areas">Áreas</string>
+    <string name="home_daily_badge">DIEZ MINUTOS AL DÍA</string>
+    <string name="home_daily_title" tools:ignore="PluralsCandidate">Práctica rápida de %1$d preguntas</string>
+    <string name="home_daily_hint">Repasar seguido rinde más que estudiar todo de una vez</string>
+    <string name="home_daily_last_attempt" tools:ignore="PluralsCandidate">Último intento: %1$d de %2$d correctas</string>
+    <string name="home_review_title">Repasar mis errores</string>
+    <plurals name="home_review_subtitle">
+        <item quantity="one">%1$d pregunta que sueles fallar</item>
+        <item quantity="other">%1$d preguntas que sueles fallar</item>
     </plurals>
-    <string name="exam_duration_minutes">%1$d min</string>
-    <string name="exam_card_subtitle_areas" tools:ignore="PluralsCandidate">%1$d preguntas • %2$d min • repartidas entre todas las áreas</string>
-    <string name="exam_card_subtitle" tools:ignore="PluralsCandidate">%1$d preguntas • %2$d min</string>
-    <string name="exam_submit_title">¿Entregar examen?</string>
-    <string name="exam_submit_msg" tools:ignore="PluralsCandidate">Se evaluarán tus respuestas actuales (%1$d de %2$d respondidas).</string>
-    <string name="exam_submit_confirm">ENTREGAR</string>
-    <string name="exam_submit_continue">CONTINUAR EXAMEN</string>
-    <string name="exam_prev_button">Anterior</string>
-    <string name="exam_next_button">Siguiente</string>
-    <string name="exam_finish_button">FINALIZAR</string>
-    <plurals name="exam_answered_count">
-        <item quantity="one">%1$d respondida</item>
-        <item quantity="other">%1$d respondidas</item>
-    </plurals>
-    <string name="exam_question_progress">Pregunta %1$d de %2$d</string>
+    <string name="mode_short">Ronda corta</string>
+    <string name="mode_medium">Ronda larga</string>
+    <string name="mode_short_duration">~5 min</string>
+    <string name="mode_medium_duration">~15 min</string>
+    <string name="mode_questions_count" tools:ignore="PluralsCandidate">%1$d afirmaciones</string>
 
-    <!-- Respuestas y Estado -->
-    <string name="quiz_title">Práctica OS-10</string>
+    <!-- Contenido -->
+    <string name="content_missing_title">Esta compilación no trae preguntas</string>
+    <string name="content_missing_message">Copia content/sample a content/local, escribe tu programa y vuelve a compilar. La guía está en content/README.md.</string>
+    <string name="content_partial_hint" tools:ignore="PluralsCandidate">Banco parcial: %1$d de %2$d preguntas para un examen completo.</string>
+
+    <!-- Estudiar -->
+    <string name="study_header">ESTUDIAR</string>
+    <string name="study_section_modes">CÓMO QUIERES ESTUDIAR</string>
+    <string name="study_section_areas">PRACTICAR UN ÁREA</string>
+    <string name="study_section_materials">MATERIAL DE APOYO</string>
+    <string name="study_exam_title">Simulacro de examen</string>
+    <string name="exam_card_subtitle" tools:ignore="PluralsCandidate">%1$d preguntas · %2$d min · aprueba con %3$d%%</string>
+    <string name="study_survival_title">Supervivencia</string>
+    <string name="study_survival_desc">Tres vidas y 30 segundos por pregunta. ¿Hasta dónde llegas?</string>
+    <string name="study_flashcards_title">Tarjetas</string>
+    <string name="study_flashcards_desc">Lee, piensa la respuesta y voltea. Tú decides si la sabías.</string>
+    <string name="study_practice_area">Practicar %1$s</string>
+    <string name="study_report_issue">Reportar un error o proponer una mejora</string>
+
+    <!-- Práctica -->
+    <string name="quiz_title">Práctica libre</string>
+    <string name="quiz_title_review">Repaso de errores</string>
+    <string name="quiz_title_module">Práctica por área</string>
     <string name="quiz_true">VERDADERO</string>
     <string name="quiz_false">FALSO</string>
     <string name="quiz_correct">¡CORRECTO!</string>
     <string name="quiz_incorrect">INCORRECTO</string>
     <string name="quiz_continue">CONTINUAR</string>
     <string name="quiz_abandon_title">¿Salir de la práctica?</string>
-    <string name="quiz_abandon_msg">Si sales ahora no se guardará el resultado de este intento.</string>
+    <string name="quiz_abandon_msg">Si sales ahora, este intento no queda en tu historial.</string>
     <string name="quiz_exit">SALIR</string>
     <string name="quiz_passed">¡PRÁCTICA APROBADA!</string>
     <string name="quiz_failed">PRÁCTICA REPROBADA</string>
     <string name="quiz_retry">REINTENTAR</string>
     <string name="quiz_review">REVISAR RESPUESTAS</string>
-    <string name="quiz_back_menu">VOLVER AL MENÚ</string>
-
-    <!-- Supervivencia -->
-    <string name="survival_streak">RACHA</string>
-    <string name="survival_time">TIEMPO</string>
-    <string name="survival_game_over">FIN DEL JUEGO</string>
-    <string name="survival_current_streak">RACHA ACTUAL</string>
-    <string name="survival_best_streak">MEJOR RACHA</string>
-    <string name="survival_review_errors">REVISAR ERRORES</string>
-
-    <!-- Glosario y SPD -->
-    <string name="glossary_title">Glosario Técnico</string>
-    <string name="glossary_subtitle">Manual O.S.-10</string>
-    <string name="glossary_search_placeholder">¿Qué término buscas?</string>
-    <string name="spd_title">Portal Seguridad SPD</string>
-    <string name="spd_access_button">ACCEDER AL PORTAL DIGITAL</string>
-
-    <!-- Módulo CCTV y Videovigilancia -->
-    <string name="cctv_title">Manual CCTV y Videovigilancia</string>
-    <string name="cctv_subtitle">Sistemas de Grabación, Cámaras y Normativa OS-10</string>
-    <string name="cctv_card_title">Manual de CCTV</string>
-    <string name="cctv_card_subtitle">Cámaras, DVR/NVR, Operación y Leyes</string>
-    <string name="cctv_quiz_title">Test Exprés CCTV</string>
-    <string name="cctv_quiz_subtitle">Pon a prueba tus conocimientos en videovigilancia</string>
-
-    <!-- Modo Switcher & Certificación CCTV -->
-    <string name="mode_switch_os10">OS-10</string>
-    <string name="mode_switch_cctv">CCTV</string>
-    <string name="home_cctv_app_title">CERTIFICACIÓN CCTV</string>
-    <string name="home_cctv_app_manual">Operación y Videovigilancia</string>
-    <string name="home_cctv_spec_val">Cámaras e IP</string>
-    <string name="cctv_exam_official_title">Simulacro de examen CCTV</string>
-
-    <!-- Reseña y Valoración -->
-    <string name="review_dialog_title">¿Te resulta útil la App?</string>
-    <string name="review_dialog_free_badge" formatted="false">100% GRATUITO Y SIN PUBLICIDAD</string>
-    <string name="review_dialog_msg">Esta aplicación es totalmente gratuita. Si te ha servido para preparar tu examen, ¿nos apoyarías dejando una valoración en Google Play? Nos ayuda a mantener el proyecto.</string>
-    <string name="review_dialog_confirm">DEJAR VALORACIÓN</string>
-    <string name="review_dialog_later">MÁS ADELANTE</string>
-    <string name="settings_review_card_title">Apoyar en Google Play</string>
-    <string name="settings_review_card_subtitle">Califica la aplicación para ayudarnos a mantener el proyecto gratuito</string>
-
-    <!-- Acciones comunes -->
-    <string name="action_back">Volver</string>
-    <string name="a11y_percent" tools:ignore="PluralsCandidate">%1$d por ciento</string>
-    <string name="action_cancel">CANCELAR</string>
-    <string name="action_retry">REINTENTAR</string>
-    <string name="action_start">INICIAR</string>
-    <string name="action_clear_search">Borrar búsqueda</string>
-    <string name="answer_true_short">Verdadero</string>
-    <string name="answer_false_short">Falso</string>
-    <string name="error_load_title">No pudimos cargar las preguntas</string>
-    <string name="error_load_msg">Ocurrió un problema al leer el banco de preguntas. Inténtalo de nuevo.</string>
-    <string name="a11y_time_left">Tiempo restante %1$s</string>
-    <plurals name="a11y_lives">
-        <item quantity="one">%1$d vida restante</item>
-        <item quantity="other">%1$d vidas restantes</item>
-    </plurals>
-
-    <!-- Navegación -->
-    <string name="tab_home">Inicio</string>
-    <string name="tab_study">Estudio</string>
-    <string name="tab_history">Rendimiento</string>
-
-    <!-- Inicio -->
-    <string name="home_daily_badge">DESAFÍO DIARIO</string>
-    <string name="home_daily_title" tools:ignore="PluralsCandidate">Práctica rápida de %1$d preguntas</string>
-    <string name="home_daily_hint">Unos minutos al día mantienen la materia fresca</string>
-    <string name="home_review_title">Repasar mis errores</string>
-    <plurals name="home_review_subtitle">
-        <item quantity="one">%1$d pregunta que sueles fallar</item>
-        <item quantity="other">%1$d preguntas que sueles fallar</item>
-    </plurals>
-    <string name="home_cctv_topbar">Simulador CCTV · Videovigilancia</string>
-    <string name="home_daily_last_attempt" tools:ignore="PluralsCandidate">Último intento: %1$d de %2$d correctas</string>
-    <string name="home_specialty">Especialidad</string>
-    <string name="mode_short_duration">~5 min</string>
-    <string name="mode_medium_duration">~15 min</string>
-
-    <!-- Áreas temáticas -->
-    <string name="module_legislacion">Legislación y normativa</string>
-    <string name="module_proteccion">Protección de instalaciones</string>
-    <string name="module_emergencias">Alarmas, emergencias e incendios</string>
-    <string name="module_primeros_auxilios">Primeros auxilios</string>
-    <string name="module_prevencion_riesgos">Prevención de riesgos</string>
-    <string name="module_etica">Ética, valores y DD.HH.</string>
-    <string name="module_comunicaciones">Comunicaciones y enlace</string>
-    <string name="module_cctv">CCTV y videovigilancia</string>
-
-    <!-- Práctica -->
-    <string name="quiz_title_cctv">Práctica CCTV</string>
-    <string name="quiz_title_review">Repaso de errores</string>
-    <string name="quiz_title_module">Práctica por área</string>
+    <string name="quiz_back_menu">VOLVER AL INICIO</string>
     <plurals name="quiz_score_so_far">
         <item quantity="one">%1$d acierto</item>
         <item quantity="other">%1$d aciertos</item>
@@ -169,57 +84,74 @@
     <string name="quiz_correct_answer_was">Respuesta correcta: %1$s</string>
     <string name="quiz_see_result">VER RESULTADO</string>
     <string name="quiz_retry_review">REPASAR DE NUEVO</string>
-    <string name="quiz_empty_title">No hay preguntas disponibles</string>
-    <string name="quiz_empty_msg">No encontramos preguntas para esta práctica. Prueba con otra modalidad.</string>
+    <string name="quiz_empty_title">No hay preguntas para esta práctica</string>
+    <string name="quiz_empty_msg">Esta área todavía no tiene preguntas en el paquete instalado.</string>
     <string name="review_empty_title">¡Sin errores pendientes!</string>
-    <string name="review_empty_msg">Aquí aparecerán las preguntas que fallas más de lo que aciertas. Haz un simulacro o un examen y vuelve.</string>
+    <string name="review_empty_msg">Aquí llegan las preguntas que fallas más de lo que aciertas. Haz una práctica o un simulacro y vuelve.</string>
 
     <!-- Resultado y revisión -->
     <string name="result_hits" tools:ignore="PluralsCandidate">%1$d de %2$d respuestas correctas</string>
     <plurals name="result_pass_margin">
-        <item quantity="one">Aprobado con %1$d respuesta sobre el mínimo (60%%)</item>
-        <item quantity="other">Aprobado con %1$d respuestas sobre el mínimo (60%%)</item>
+        <item quantity="one">Aprobado con %1$d respuesta sobre el mínimo (%2$d%%)</item>
+        <item quantity="other">Aprobado con %1$d respuestas sobre el mínimo (%2$d%%)</item>
     </plurals>
     <plurals name="result_fail_margin">
-        <item quantity="one">Te faltó %1$d respuesta correcta para el mínimo de %2$d (60%%)</item>
-        <item quantity="other">Te faltaron %1$d respuestas correctas para el mínimo de %2$d (60%%)</item>
+        <item quantity="one">Te faltó %1$d respuesta correcta para el mínimo de %2$d (%3$d%%)</item>
+        <item quantity="other">Te faltaron %1$d respuestas correctas para el mínimo de %2$d (%3$d%%)</item>
     </plurals>
+    <string name="result_pass_exact">Aprobado justo en el mínimo (%1$d%%)</string>
     <string name="result_by_area_title">RESULTADO POR ÁREA</string>
     <string name="result_area_line">%1$d de %2$d · %3$d%%</string>
     <string name="result_practice_area">Practicar</string>
-    <string name="result_pass_exact" formatted="false">Aprobado justo en el mínimo (60%)</string>
-    <string name="review_done_title">¡REPASO COMPLETADO!</string>
     <plurals name="result_unanswered">
         <item quantity="one">%1$d pregunta quedó sin responder</item>
         <item quantity="other">%1$d preguntas quedaron sin responder</item>
     </plurals>
+    <string name="review_done_title">¡REPASO COMPLETADO!</string>
     <string name="review_title">Revisión de respuestas</string>
     <string name="review_filter_all">Todas (%1$d)</string>
     <string name="review_filter_mistakes">Errores (%1$d)</string>
-    <string name="review_no_mistakes">No tuviste errores. ¡Excelente!</string>
+    <string name="review_no_mistakes">Ningún error en este intento.</string>
     <string name="review_unanswered">Sin responder</string>
     <string name="review_item_header">Pregunta %1$d · %2$s</string>
     <string name="review_answers_line">Tu respuesta: %1$s · Correcta: %2$s</string>
 
     <!-- Examen -->
-    <string name="exam_passed">¡EXAMEN APROBADO!</string>
-    <string name="exam_failed">EXAMEN REPROBADO</string>
-    <string name="exam_new_attempt">NUEVO EXAMEN</string>
-    <string name="exam_no_questions">No hay preguntas disponibles para este examen.</string>
-    <string name="exam_abandon_title">¿Salir del examen?</string>
-    <string name="exam_abandon_msg">El examen no se guardará ni contará en tu historial.</string>
+    <plurals name="exam_question_count">
+        <item quantity="one">%1$d pregunta</item>
+        <item quantity="other">%1$d preguntas</item>
+    </plurals>
+    <string name="exam_duration_minutes">%1$d min</string>
+    <string name="exam_passed">¡SIMULACRO APROBADO!</string>
+    <string name="exam_failed">SIMULACRO REPROBADO</string>
+    <string name="exam_new_attempt">NUEVO SIMULACRO</string>
+    <string name="exam_no_questions">Este programa todavía no tiene preguntas para un simulacro.</string>
+    <string name="exam_abandon_title">¿Salir del simulacro?</string>
+    <string name="exam_abandon_msg">No se guardará ni contará en tu historial.</string>
+    <string name="exam_submit_title">¿Entregar el simulacro?</string>
+    <string name="exam_submit_msg" tools:ignore="PluralsCandidate">Se corrige tal como está: %1$d de %2$d respondidas.</string>
+    <string name="exam_submit_confirm">ENTREGAR</string>
+    <string name="exam_submit_continue">SEGUIR RESPONDIENDO</string>
+    <string name="exam_prev_button">Anterior</string>
+    <string name="exam_next_button">Siguiente</string>
+    <string name="exam_finish_button">ENTREGAR</string>
+    <plurals name="exam_answered_count">
+        <item quantity="one">%1$d respondida</item>
+        <item quantity="other">%1$d respondidas</item>
+    </plurals>
+    <string name="exam_question_progress">Pregunta %1$d de %2$d</string>
     <string name="exam_flag">Marcar como dudosa</string>
     <string name="exam_unflag">Quitar marca de dudosa</string>
     <string name="exam_flagged_badge">DUDOSA</string>
     <string name="exam_open_map">Ver mapa de preguntas</string>
-    <string name="exam_map_title">Mapa del examen</string>
+    <string name="exam_map_title">Mapa del simulacro</string>
     <string name="exam_legend_answered">Respondida</string>
     <string name="exam_legend_flagged">Dudosa</string>
     <string name="exam_legend_pending">Pendiente</string>
     <string name="exam_state_current">pregunta actual</string>
     <string name="exam_review_and_submit">Entregar</string>
     <string name="exam_go_to_pending">IR A PENDIENTE</string>
-    <string name="exam_low_time_warning">Quedan 5 minutos. Revisa las preguntas dudosas.</string>
+    <string name="exam_low_time_warning">Quedan 5 minutos. Revisa las dudosas.</string>
     <plurals name="exam_submit_unanswered">
         <item quantity="one">%1$d pregunta sin responder contará como incorrecta.</item>
         <item quantity="other">%1$d preguntas sin responder contarán como incorrectas.</item>
@@ -229,14 +161,75 @@
         <item quantity="other">Tienes %1$d preguntas marcadas como dudosas.</item>
     </plurals>
 
-    <!-- Rendimiento -->
-    <string name="history_title_os10">Rendimiento OS-10</string>
-    <string name="history_title_cctv">Rendimiento CCTV</string>
-    <string name="history_subtitle_os10">Historial de guardia OS-10</string>
-    <string name="history_subtitle_cctv">Historial de operación y videovigilancia</string>
+    <!-- Supervivencia -->
+    <string name="survival_streak">RACHA</string>
+    <string name="survival_time">TIEMPO</string>
+    <string name="survival_game_over">FIN DE LA PARTIDA</string>
+    <string name="survival_current_streak">ESTA PARTIDA</string>
+    <string name="survival_best_streak">MEJOR RACHA</string>
+    <string name="survival_review_errors">REVISAR ERRORES</string>
+    <string name="survival_well_done">¡Muy bien!</string>
+    <string name="survival_timeout">Se acabó el tiempo</string>
+    <string name="survival_review_title">Revisión de la partida</string>
+
+    <!-- Tarjetas -->
+    <string name="flashcards_title">Tarjetas (%1$d)</string>
+    <string name="flashcards_empty">Este programa todavía no tiene preguntas.</string>
+    <string name="flashcards_progress">TARJETA %1$d DE %2$d</string>
+    <string name="flashcards_question">AFIRMACIÓN</string>
+    <string name="flashcards_answer">RESPUESTA</string>
+    <string name="flashcards_tap_to_flip">Toca para voltear</string>
+    <string name="flashcards_finish">Terminar</string>
+    <string name="flashcards_knew">LA SABÍA</string>
+    <string name="flashcards_didnt_know">NO LA SABÍA</string>
+    <string name="a11y_flashcard_front">Afirmación: %1$s. Toca para ver la respuesta.</string>
+    <string name="a11y_flashcard_back">Respuesta: %1$s. Toca para volver a la afirmación.</string>
+
+    <!-- Glosario -->
+    <string name="glossary_title">Glosario</string>
+    <string name="glossary_subtitle">Términos de este programa</string>
+    <string name="glossary_search_placeholder">¿Qué término buscas?</string>
+    <string name="glossary_all_categories">Todas (%1$d)</string>
+    <plurals name="glossary_showing">
+        <item quantity="one">%1$d término</item>
+        <item quantity="other">%1$d términos</item>
+    </plurals>
+    <string name="glossary_see_more">Ver más…</string>
+    <string name="glossary_empty_title">Sin resultados</string>
+    <string name="glossary_empty_msg">Prueba con otra palabra o quita el filtro de categoría.</string>
+
+    <!-- Lecciones -->
+    <string name="lessons_title">Lecciones</string>
+    <string name="lessons_search_placeholder">Buscar en las lecciones…</string>
+    <string name="lessons_category_all">Todas</string>
+    <string name="lessons_header">LECCIONES (%1$d)</string>
+    <string name="lessons_tips_header">PARA RECORDAR</string>
+    <string name="lessons_quiz_title">Autoevaluación</string>
+    <string name="lessons_quiz_subtitle">Comprueba lo que acabas de leer. No cuenta para tu historial.</string>
+    <string name="lessons_next_question">Siguiente pregunta</string>
+
+    <!-- Enlaces -->
+    <string name="links_title">Enlaces</string>
+    <string name="links_hint">Se abren en tu navegador: la app no usa internet.</string>
+    <string name="links_open">Abrir %1$s en el navegador</string>
+    <string name="links_no_browser">No hay un navegador instalado para abrir el enlace.</string>
+
+    <!-- Progreso -->
+    <string name="history_title">Progreso</string>
     <string name="history_tab_areas">ÁREAS</string>
-    <string name="history_avg_none">Haz tu primer simulacro para ver tu nota</string>
-    <string name="history_badges_title">TUS LOGROS E INSIGNIAS</string>
+    <string name="history_tab_attempts">INTENTOS</string>
+    <string name="history_tab_errors">ERRORES</string>
+    <string name="history_avg_score">Nota promedio</string>
+    <string name="history_avg_good">Vas sobre la nota de aprobación</string>
+    <string name="history_avg_bad">Todavía bajo la nota de aprobación</string>
+    <string name="history_avg_none">Haz tu primera práctica para ver tu nota</string>
+    <string name="history_no_attempts">Todavía no hay intentos en este programa</string>
+    <string name="history_no_errors">Ninguna pregunta fallada más veces que acertada</string>
+    <plurals name="history_failed_times">
+        <item quantity="one">Fallada %1$d vez</item>
+        <item quantity="other">Fallada %1$d veces</item>
+    </plurals>
+    <string name="history_badges_title">LOGROS</string>
     <string name="history_areas_hint">Porcentaje de acierto por área. Toca un área para practicarla.</string>
     <string name="history_area_not_started">Sin práctica</string>
     <string name="history_area_coverage" tools:ignore="PluralsCandidate">%1$d de %2$d preguntas vistas</string>
@@ -245,125 +238,76 @@
     <string name="history_practice_area">PRACTICAR ESTA ÁREA</string>
     <string name="history_most_failed_header">PREGUNTAS CON MÁS FALLOS</string>
     <string name="badge_first_step">Primer paso</string>
-    <string name="badge_first_step_desc">Completa tu primer simulacro</string>
+    <string name="badge_first_step_desc">Termina tu primera práctica</string>
     <string name="badge_passed">Aprobado</string>
-    <string name="badge_passed_desc">Obtén nota de 60% o más</string>
+    <string name="badge_passed_desc">Aprueba un intento de 15 preguntas o más</string>
     <string name="badge_streak">Constancia</string>
     <string name="badge_streak_desc">Racha de 3 o más en Supervivencia</string>
     <string name="badge_perfectionist">Perfeccionista</string>
-    <string name="badge_perfectionist_desc">Obtén nota de 90% o más</string>
+    <string name="badge_perfectionist_desc">Saca 90 % o más en un intento</string>
     <string name="badge_unlocked">desbloqueada</string>
     <string name="badge_locked">bloqueada</string>
 
-    <!-- Estudio -->
-    <string name="study_header_os10">Práctica OS-10</string>
-    <string name="study_header_cctv">Capacitación CCTV</string>
-    <string name="study_subheader_os10">Juegos e información</string>
-    <string name="study_subheader_cctv">Manual y práctica CCTV</string>
-    <string name="study_section_training_os10">MODOS DE ENTRENAMIENTO</string>
-    <string name="study_section_training_cctv">ENTRENAMIENTO CCTV</string>
-    <string name="study_section_resources">RECURSOS Y HERRAMIENTAS</string>
-    <string name="study_survival_os10_title">Modo Supervivencia OS-10</string>
-    <string name="study_survival_os10_desc">3 vidas y racha máxima.</string>
-    <string name="study_survival_cctv_title">Supervivencia CCTV</string>
-    <string name="study_survival_cctv_desc">Racha máxima en preguntas de videovigilancia.</string>
-    <string name="study_flashcards_os10_title">Flashcards 3D OS-10</string>
-    <string name="study_flashcards_os10_desc">Memorización de normativa legal.</string>
-    <string name="study_flashcards_cctv_title">Flashcards CCTV</string>
-    <string name="study_flashcards_cctv_desc">Memorización de componentes y redes.</string>
-    <string name="study_glossary_os10">Glosario OS-10</string>
-    <string name="study_spd_portal">Portal SPD</string>
-    <string name="study_report_issue">Reportar error o sugerencia</string>
-    <string name="study_welcome_os10">Panel de Estudio OS-10</string>
-    <string name="study_welcome_os10_sub">Elige un método de estudio</string>
-    <string name="study_welcome_cctv">Centro de Estudio CCTV</string>
-    <string name="study_welcome_cctv_sub">Capacitación integral en videovigilancia</string>
-    <string name="feedback_email" translatable="false">dur1al.dev@gmail.com</string>
-    <string name="feedback_subject">Feedback App OS-10 / CCTV</string>
-
-    <!-- Supervivencia -->
-    <string name="survival_title_os10">Supervivencia OS-10</string>
-    <string name="survival_well_done">¡Muy bien!</string>
-    <string name="survival_timeout">Se acabó el tiempo</string>
-    <string name="survival_review_title">Revisión de Supervivencia</string>
-
-    <!-- Flashcards -->
-    <string name="flashcards_title_os10">Flashcards OS-10 (%1$d)</string>
-    <string name="flashcards_title_cctv">Flashcards CCTV (%1$d)</string>
-    <string name="flashcards_empty">No hay preguntas disponibles.</string>
-    <string name="flashcards_progress">TARJETA %1$d DE %2$d</string>
-    <string name="flashcards_question">PREGUNTA</string>
-    <string name="flashcards_answer">RESPUESTA</string>
-    <string name="flashcards_tap_to_flip">Toca para voltear</string>
-    <string name="flashcards_finish">Finalizar</string>
-    <string name="flashcards_knew">LO SABÍA</string>
-    <string name="flashcards_didnt_know">NO LO SABÍA</string>
-    <string name="a11y_flashcard_front">Pregunta: %1$s. Toca para ver la respuesta.</string>
-    <string name="a11y_flashcard_back">Respuesta: %1$s. Toca para ver la pregunta.</string>
-
-    <!-- Glosario -->
-    <string name="glossary_title_cctv">Glosario CCTV</string>
-    <string name="glossary_subtitle_cctv">Términos de videovigilancia y redes</string>
-    <string name="glossary_all_categories">Todas (%1$d)</string>
-    <plurals name="glossary_showing">
-        <item quantity="one">Mostrando %1$d término</item>
-        <item quantity="other">Mostrando %1$d términos</item>
-    </plurals>
-    <string name="glossary_see_more">Ver más…</string>
-    <string name="glossary_empty_title">No se encontraron resultados</string>
-    <string name="glossary_empty_msg">Prueba con otros términos o categorías</string>
-
-    <!-- CCTV -->
-    <string name="cctv_search_placeholder">Buscar en el manual CCTV…</string>
-    <string name="cctv_lessons_header">LECCIONES Y BUENAS PRÁCTICAS (%1$d)</string>
-    <string name="cctv_tips_header">CONSEJOS Y BUENAS PRÁCTICAS</string>
-    <string name="cctv_next_question">Siguiente pregunta</string>
-
-    <!-- Portal SPD -->
-    <string name="spd_badge">ÓRGANO RECTOR</string>
-    <string name="spd_what_title">¿Qué es la SPD?</string>
-    <string name="spd_what_body">La Subsecretaría de Prevención del Delito es el órgano rector de la seguridad privada bajo la Ley 21.659: dicta normas, autoriza y coordina el sistema. Carabineros (OS-10) fiscaliza en terreno.</string>
-    <string name="spd_procedures_title">TRÁMITES DISPONIBLES ONLINE</string>
-    <string name="spd_procedure_entities">Entidades obligadas por ley</string>
-    <string name="spd_procedure_staff">Guardias, vigilantes y nocheros</string>
-    <string name="spd_procedure_training">Empresas capacitadoras</string>
-    <string name="spd_procedure_events">Eventos masivos</string>
-    <string name="spd_claveunica_title">Acceso con ClaveÚnica</string>
-    <string name="spd_claveunica_subtitle">Identificación digital obligatoria.</string>
-    <string name="spd_disclaimer">Este simulador es una herramienta de apoyo educativo NO OFICIAL basada en la normativa vigente. Valida siempre con los canales oficiales de la SPD.</string>
+    <!-- Valoración en Google Play (solo con brand.playStoreListed=true) -->
+    <string name="review_dialog_title">¿Te está sirviendo?</string>
+    <string name="review_dialog_free_badge" formatted="false">GRATIS, SIN PUBLICIDAD Y SIN CONEXIÓN</string>
+    <string name="review_dialog_msg">Si la app te ayudó a prepararte, una valoración en Google Play ayuda a que otras personas la encuentren.</string>
+    <string name="review_dialog_confirm">VALORAR</string>
+    <string name="review_dialog_later">MÁS ADELANTE</string>
 
     <!-- Ajustes -->
-    <string name="settings_title">Configuración</string>
+    <string name="settings_title">Ajustes</string>
     <string name="settings_section_appearance">APARIENCIA</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_system">Sistema</string>
-    <string name="settings_section_experience">PREFERENCIAS Y EXPERIENCIA</string>
+    <string name="settings_section_experience">EXPERIENCIA</string>
     <string name="settings_animations_title">Animaciones</string>
-    <string name="settings_animations_subtitle">Transiciones suaves y micro-interacciones</string>
-    <string name="settings_haptics_title">Vibración háptica</string>
-    <string name="settings_haptics_subtitle">Respuesta táctil al responder</string>
-    <string name="settings_celebration_title">Efectos de celebración</string>
-    <string name="settings_celebration_subtitle">Confeti al aprobar simulacros y exámenes</string>
-    <string name="settings_section_bank">BANCO DE PREGUNTAS</string>
-    <string name="settings_bank_os10">Módulo OS-10</string>
-    <string name="settings_bank_os10_count" tools:ignore="PluralsCandidate">%1$d preguntas V/F con explicación</string>
-    <string name="settings_bank_cctv">Módulo CCTV y redes</string>
-    <string name="settings_bank_cctv_count" tools:ignore="PluralsCandidate">%1$d preguntas técnicas especializadas</string>
-    <string name="settings_section_support">APOYAR LA APLICACIÓN</string>
+    <string name="settings_animations_subtitle">Transiciones y pequeños movimientos de la interfaz</string>
+    <string name="settings_haptics_title">Vibración</string>
+    <string name="settings_haptics_subtitle">Respuesta táctil al contestar</string>
+    <string name="settings_celebration_title">Confeti</string>
+    <string name="settings_celebration_subtitle">Al aprobar una práctica o un simulacro</string>
+    <string name="settings_section_bank">CONTENIDO INSTALADO</string>
+    <string name="settings_bank_empty">Ningún programa en esta compilación</string>
+    <plurals name="settings_bank_count">
+        <item quantity="one">%1$d pregunta</item>
+        <item quantity="other">%1$d preguntas</item>
+    </plurals>
+    <string name="settings_section_support">APOYAR LA APP</string>
+    <string name="settings_review_card_title">Valorar en Google Play</string>
+    <string name="settings_review_card_subtitle">Ayuda a que otras personas la encuentren</string>
     <string name="settings_section_data">DATOS Y PROGRESO</string>
-    <string name="settings_reset_title">Reiniciar récords e historial</string>
-    <string name="settings_reset_subtitle">Borra racha, intentos y preguntas falladas</string>
-    <string name="settings_reset_dialog_title">¿Restablecer todo el progreso?</string>
-    <string name="settings_reset_dialog_msg">Se borrarán las estadísticas de intentos, rachas y preguntas falladas. Esta acción no se puede deshacer.</string>
-    <string name="settings_reset_confirm">BORRAR TODO</string>
-    <string name="settings_reset_done">Progreso restablecido</string>
-    <string name="settings_reset_failed">No se pudo restablecer el progreso</string>
-    <string name="settings_section_info">INFORMACIÓN Y NORMATIVA</string>
-    <string name="settings_law_title">Ley N° 21.659</string>
-    <string name="settings_law_subtitle">Marco regulatorio de la seguridad privada en Chile</string>
-    <string name="settings_version_title">Versión de la app</string>
-    <string name="settings_version_value">v%1$s (Simulador OS-10 y CCTV)</string>
-    <string name="settings_developer_site">Sitio web del desarrollador</string>
+    <string name="settings_reset_title">Borrar mi progreso</string>
+    <string name="settings_reset_subtitle">Intentos, rachas y preguntas falladas de todos los programas</string>
+    <string name="settings_reset_dialog_title">¿Borrar todo tu progreso?</string>
+    <string name="settings_reset_dialog_msg">Se eliminan los intentos, las rachas y el registro de preguntas falladas de todos los programas. No se puede deshacer.</string>
+    <string name="settings_reset_confirm">BORRAR</string>
+    <string name="settings_reset_done">Progreso borrado</string>
+    <string name="settings_reset_failed">No se pudo borrar el progreso</string>
+    <string name="settings_section_info">ACERCA DE</string>
+    <string name="settings_version_title">Versión</string>
+    <string name="settings_version_value">%1$s</string>
+    <string name="settings_developer_site">Sitio del autor</string>
+
+    <!-- Comunes -->
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">CANCELAR</string>
+    <string name="action_retry">REINTENTAR</string>
+    <string name="action_start">EMPEZAR</string>
+    <string name="action_clear_search">Borrar búsqueda</string>
+    <string name="answer_true_short">Verdadero</string>
+    <string name="answer_false_short">Falso</string>
+    <string name="error_load_title">No pudimos cargar las preguntas</string>
+    <string name="error_load_msg">Falló la lectura del banco de preguntas. Inténtalo de nuevo.</string>
+    <string name="a11y_percent" tools:ignore="PluralsCandidate">%1$d por ciento</string>
+    <string name="a11y_time_left">Tiempo restante %1$s</string>
+    <plurals name="a11y_lives">
+        <item quantity="one">%1$d vida restante</item>
+        <item quantity="other">%1$d vidas restantes</item>
+    </plurals>
+
+    <!-- Enlaces externos (no traducibles) -->
+    <string name="play_store_web_url" translatable="false">https://play.google.com/store/apps/details?id=%1$s</string>
 </resources>

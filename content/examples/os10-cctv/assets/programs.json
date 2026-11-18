@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 12,
+  "programs": [
+    {
+      "id": "os10",
+      "title": "Guardia de seguridad OS-10",
+      "description": "Simulacro del curso de formación para guardias de seguridad privada (Ley 21.659).",
+      "exam": {
+        "questionCount": 60,
+        "durationMinutes": 60,
+        "passPercent": 60
+      },
+      "modules": [
+        {
+          "code": "LEGISLACION",
+          "title": "Legislación y normativa"
+        },
+        {
+          "code": "PROTECCION",
+          "title": "Protección de instalaciones"
+        },
+        {
+          "code": "EMERGENCIAS",
+          "title": "Alarmas, emergencias e incendios"
+        },
+        {
+          "code": "PRIMEROS_AUXILIOS",
+          "title": "Primeros auxilios"
+        },
+        {
+          "code": "PREVENCION_RIESGOS",
+          "title": "Prevención de riesgos"
+        },
+        {
+          "code": "ETICA",
+          "title": "Ética, valores y DD.HH."
+        },
+        {
+          "code": "COMUNICACIONES",
+          "title": "Comunicaciones y enlace"
+        }
+      ],
+      "links": [
+        {
+          "title": "Portal de Seguridad Privada",
+          "url": "https://segprivada.minsegpublica.gob.cl/",
+          "description": "Subsecretaría de Prevención del Delito: trámites con ClaveÚnica"
+        }
+      ]
+    },
+    {
+      "id": "cctv",
+      "title": "Operador CCTV",
+      "description": "Videovigilancia: cámaras, grabación, alarmas y normativa.",
+      "exam": {
+        "questionCount": 40,
+        "durationMinutes": 45,
+        "passPercent": 60
+      },
+      "modules": [
+        {
+          "code": "CCTV",
+          "title": "CCTV y videovigilancia"
+        }
+      ]
+    }
+  ]
+}

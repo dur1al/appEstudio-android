@@ -1,56 +1,66 @@
-# ==========================================
-# Gradle & Build Output
-# ==========================================
-.gradle/
-build/
-app/build/
-*.apk
-*.aab
-*.dm
-app/release/
-output-metadata.json
+# Paquetes de contenido propios. El repositorio solo versiona el demo de content/sample/
+# (ver docs/CONTENT_FORMAT.md).
+/private-content/
+/content-private/
+/content/local/
 
-# ==========================================
-# Local Configuration & Signing Secrets
-# ==========================================
-local.properties
+# Firma, claves y secretos
 keystore.properties
 *.jks
 *.keystore
 *.p12
+*.pk8
+*.pem
+*.der
+.env
+.env.*
+!.env.example
 google-services.json
+GoogleService-Info.plist
+play-store-credentials*.json
+service-account*.json
 
-# ==========================================
-# Android Studio / IntelliJ IDEA
-# ==========================================
-.idea/
-*.iml
-*.ipr
-*.iws
+# Configuración local de la máquina
+local.properties
+/.gradle/
 .kotlin/
 captures/
 .externalNativeBuild/
 .cxx/
 
-# ==========================================
-# Python & Asset Generator Output
-# ==========================================
+# Salidas de compilación
+build/
+/app/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.idsig
+output-metadata.json
+*.hprof
+*.bundle
+
+# IDEs y editores (se conserva el estilo de código compartido)
+.idea/*
+!.idea/codeStyles/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.fleet/
+*.swp
+*~
+
+# Python (herramientas auxiliares)
 __pycache__/
 *.py[cod]
-*$py.class
-play_store_assets/phone/
-play_store_assets/computer/
-play_store_assets/output/
-play_store_assets/artifacts/
+.venv/
+play_store_assets/
 
-# ==========================================
-# OS Generated Files
-# ==========================================
+# Sistema operativo
 .DS_Store
-.DS_Store?
 ._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+ehthumbs.db
 Desktop.ini
+$RECYCLE.BIN/

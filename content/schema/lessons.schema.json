@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dur1al/appEstudio-android/content/schema/lessons.schema.json",
+  "title": "Lecciones",
+  "description": "Archivo lessons.json (opcional). Lecturas breves y una autoevaluación por programa. No se guardan estadísticas.",
+  "type": "object",
+  "properties": {
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "program", "title", "category", "summary", "content"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1 },
+          "program": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "category": { "description": "Texto libre; las categorías aparecen como filtros en el orden en que se leen.", "type": "string", "minLength": 1 },
+          "summary": { "description": "Una línea que se muestra en la lista.", "type": "string" },
+          "content": { "description": "Cuerpo. Cada salto de línea es un punto.", "type": "string" },
+          "keyTips": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "quiz": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "program", "text", "isTrue", "explanation"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1 },
+          "program": { "type": "string" },
+          "text": { "type": "string", "minLength": 1 },
+          "isTrue": { "type": "boolean" },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

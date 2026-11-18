@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="dark_background">#0F0D15</color>
+    <!-- Fondo de la ventana mientras arranca Compose: igual al fondo del tema oscuro (Color.kt). -->
+    <color name="dark_background">#09110C</color>
 </resources>

@@ -1,10 +1,10 @@
-﻿# Keep Room Entities, DAOs, Database, and Data Models
--keep class com.dur1al.os10test.data.local.** { *; }
--keep class com.dur1al.os10test.data.model.** { *; }
--keep class com.dur1al.os10test.domain.model.** { *; }
+# Entidades Room, DTOs de contenido (kotlinx.serialization) y modelos de dominio
+-keep class com.dur1al.appestudio.data.local.** { *; }
+-keep class com.dur1al.appestudio.data.content.** { *; }
+-keep class com.dur1al.appestudio.domain.model.** { *; }
 
 # Keep Navigation Routes
--keep class com.dur1al.os10test.ui.navigation.** { *; }
+-keep class com.dur1al.appestudio.ui.navigation.** { *; }
 
 # Room Rules
 -keep class * extends androidx.room.RoomDatabase

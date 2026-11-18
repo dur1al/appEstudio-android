@@ -1,0 +1,22 @@
+# Normaliza finales de línea en el repositorio (LF) y los adapta al sistema al hacer checkout.
+* text=auto eol=lf
+
+# Scripts que exigen un final de línea concreto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: sin conversión ni diff de texto
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+
+# Esquemas exportados por Room: generados, no se revisan línea a línea
+app/schemas/** linguist-generated=true

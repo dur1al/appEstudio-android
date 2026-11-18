@@ -1,0 +1,60 @@
+[
+  {
+    "term": "Curva del olvido",
+    "category": "Cómo estudiar",
+    "definition": "Descripción de cómo se pierde lo aprendido con el paso del tiempo si no se repasa. Repasar a intervalos crecientes la aplana."
+  },
+  {
+    "term": "Recuerdo activo",
+    "category": "Cómo estudiar",
+    "definition": "Estudiar intentando recordar la respuesta antes de verla, en vez de releer. Es lo que hace cada pregunta de verdadero o falso."
+  },
+  {
+    "term": "Fotosíntesis",
+    "category": "Ciencia",
+    "program": "demo-cultura",
+    "definition": "Proceso por el que plantas y algas usan la luz para convertir dióxido de carbono y agua en glucosa, liberando oxígeno."
+  },
+  {
+    "term": "Unidad astronómica",
+    "category": "Ciencia",
+    "program": "demo-cultura",
+    "definition": "Distancia media entre la Tierra y el Sol, unos 150 millones de kilómetros. Se usa para medir distancias dentro del sistema solar."
+  },
+  {
+    "term": "Latitud",
+    "category": "Geografía",
+    "program": "demo-cultura",
+    "definition": "Distancia angular de un punto al ecuador, medida en grados hacia el norte o el sur, de 0° a 90°."
+  },
+  {
+    "term": "Edad Media",
+    "category": "Historia",
+    "program": "demo-cultura",
+    "definition": "Período de la historia europea entre la caída del Imperio romano de Occidente (476) y el siglo XV."
+  },
+  {
+    "term": "Commit",
+    "category": "Git",
+    "program": "demo-programacion",
+    "definition": "Registro de un conjunto de cambios en el historial de Git, con autor, fecha, mensaje y un hash que lo identifica."
+  },
+  {
+    "term": "Recursión",
+    "category": "Fundamentos",
+    "program": "demo-programacion",
+    "definition": "Técnica en la que una función se llama a sí misma sobre una versión más pequeña del problema hasta llegar a un caso base."
+  },
+  {
+    "term": "Null safety",
+    "category": "Kotlin",
+    "program": "demo-programacion",
+    "definition": "Sistema de tipos de Kotlin que distingue los tipos que admiten null (String?) de los que no (String) y detecta en compilación los accesos inseguros."
+  },
+  {
+    "term": "Corrutina",
+    "category": "Kotlin",
+    "program": "demo-programacion",
+    "definition": "Cálculo que puede suspenderse y reanudarse sin bloquear un hilo. En Kotlin se lanzan con builders como launch o async."
+  }
+]

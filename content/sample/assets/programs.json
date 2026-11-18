@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2,
+  "programs": [
+    {
+      "id": "demo-cultura",
+      "title": "Cultura general",
+      "description": "Programa de muestra: historia, ciencia y geografía para recorrer la app antes de cargar el tuyo.",
+      "exam": {
+        "questionCount": 20,
+        "durationMinutes": 15,
+        "passPercent": 60
+      },
+      "modules": [
+        {
+          "code": "HISTORIA",
+          "title": "Historia"
+        },
+        {
+          "code": "CIENCIA",
+          "title": "Ciencia"
+        },
+        {
+          "code": "GEOGRAFIA",
+          "title": "Geografía"
+        }
+      ],
+      "links": [
+        {
+          "title": "Portal de Historia",
+          "url": "https://es.wikipedia.org/wiki/Portal:Historia",
+          "description": "Wikipedia en español"
+        },
+        {
+          "title": "Sistema solar",
+          "url": "https://science.nasa.gov/solar-system/",
+          "description": "NASA Science, en inglés"
+        }
+      ]
+    },
+    {
+      "id": "demo-programacion",
+      "title": "Programación con Kotlin y Git",
+      "description": "Programa de muestra con lecciones: fundamentos, Kotlin y control de versiones.",
+      "exam": {
+        "questionCount": 15,
+        "durationMinutes": 10,
+        "passPercent": 70
+      },
+      "modules": [
+        {
+          "code": "BASICO",
+          "title": "Fundamentos"
+        },
+        {
+          "code": "KOTLIN",
+          "title": "Kotlin"
+        },
+        {
+          "code": "GIT",
+          "title": "Git"
+        }
+      ],
+      "links": [
+        {
+          "title": "Documentación de Kotlin",
+          "url": "https://kotlinlang.org/docs/home.html",
+          "description": "Sitio oficial, en inglés"
+        },
+        {
+          "title": "Pro Git",
+          "url": "https://git-scm.com/book/es/v2",
+          "description": "Libro libre, en español"
+        }
+      ]
+    }
+  ]
+}

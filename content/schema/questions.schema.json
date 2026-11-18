@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dur1al/appEstudio-android/content/schema/questions.schema.json",
+  "title": "Preguntas",
+  "description": "Archivo questions.json. Cada pregunta es un enunciado verdadero o falso con su explicación. Obligatorio.",
+  "type": "object",
+  "required": ["questions"],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "program", "module", "isTrue", "text", "explanation"],
+        "properties": {
+          "id": {
+            "description": "Entero único en todo el paquete y estable: el progreso del usuario se guarda por id. Nunca reutilices el id de una pregunta retirada.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "program": { "description": "id de un programa de programs.json.", "type": "string" },
+          "module": { "description": "code de un área de ese programa.", "type": "string" },
+          "isTrue": { "description": "Respuesta correcta.", "type": "boolean" },
+          "text": { "description": "Enunciado que se califica como verdadero o falso.", "type": "string", "minLength": 1 },
+          "explanation": {
+            "description": "Por qué es verdadero o falso. Se muestra después de responder; no empieces con «Falso».",
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": { "description": "Fuente opcional: artículo de ley, capítulo, página de documentación.", "type": "string" },
+          "needsReview": { "description": "Marca de trabajo del autor. La app la ignora.", "type": "boolean" }
+        }
+      }
+    }
+  }
+}

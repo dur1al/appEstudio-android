@@ -1,0 +1,634 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La Revolución francesa comenzó en 1789.",
+      "explanation": "Se toma como inicio la toma de la Bastilla, el 14 de julio de 1789."
+    },
+    {
+      "id": 2,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "El Imperio romano de Occidente cayó en 1453.",
+      "explanation": "1453 es la caída de Constantinopla, capital del Imperio de Oriente. El de Occidente cayó en 476, cuando Odoacro depuso a Rómulo Augústulo."
+    },
+    {
+      "id": 3,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La imprenta de tipos móviles de Gutenberg es del siglo XV.",
+      "explanation": "Gutenberg imprimió su Biblia hacia 1455, en Maguncia."
+    },
+    {
+      "id": 4,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "Cristóbal Colón llegó a América en su cuarto viaje.",
+      "explanation": "Llegó en el primero, en octubre de 1492, a una isla de las Bahamas."
+    },
+    {
+      "id": 5,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La Primera Guerra Mundial terminó en 1918.",
+      "explanation": "El armisticio se firmó el 11 de noviembre de 1918."
+    },
+    {
+      "id": 6,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "El muro de Berlín cayó en 1991.",
+      "explanation": "Cayó el 9 de noviembre de 1989. En 1991 se disolvió la Unión Soviética."
+    },
+    {
+      "id": 7,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La Gran Pirámide de Guiza es más antigua que el Partenón de Atenas.",
+      "explanation": "La pirámide es de hacia 2560 a. C.; el Partenón, del siglo V a. C.: unos dos mil años de diferencia."
+    },
+    {
+      "id": 8,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "Napoleón Bonaparte nació en París.",
+      "explanation": "Nació en Ajaccio, Córcega, en 1769."
+    },
+    {
+      "id": 9,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "El agua pura hierve a 100 °C a nivel del mar.",
+      "explanation": "A una atmósfera de presión. En altura la presión baja y hierve antes: en La Paz, cerca de los 88 °C."
+    },
+    {
+      "id": 10,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "La luz del Sol tarda alrededor de un segundo en llegar a la Tierra.",
+      "explanation": "Tarda unos 8 minutos y 20 segundos: recorre cerca de 150 millones de kilómetros."
+    },
+    {
+      "id": 11,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "El ADN tiene forma de doble hélice.",
+      "explanation": "La describieron Watson y Crick en 1953, a partir de las imágenes de difracción de Rosalind Franklin."
+    },
+    {
+      "id": 12,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "Los electrones tienen carga positiva.",
+      "explanation": "Tienen carga negativa. Los protones son positivos y los neutrones no tienen carga."
+    },
+    {
+      "id": 13,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "El símbolo químico del oro es Au.",
+      "explanation": "Viene del latín aurum."
+    },
+    {
+      "id": 14,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "Mercurio es el planeta más caliente del sistema solar.",
+      "explanation": "Es Venus: su atmósfera densa de dióxido de carbono retiene el calor y supera los 460 °C, aunque Mercurio esté más cerca del Sol."
+    },
+    {
+      "id": 15,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "Los murciélagos son mamíferos.",
+      "explanation": "Tienen pelo, regulan su temperatura y amamantan a sus crías. Son los únicos mamíferos capaces de volar."
+    },
+    {
+      "id": 16,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "El sonido viaja más rápido en el aire que en el agua.",
+      "explanation": "Viaja unas cuatro veces más rápido en el agua: cerca de 1.480 m/s frente a 343 m/s en el aire."
+    },
+    {
+      "id": 17,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "El río Amazonas desemboca en el océano Atlántico.",
+      "explanation": "Desemboca en la costa norte de Brasil, con el mayor caudal de cualquier río del mundo."
+    },
+    {
+      "id": 18,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "Oceanía es el continente con más países.",
+      "explanation": "Es África, con 54 países miembros de la ONU."
+    },
+    {
+      "id": 19,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "El monte Everest está en la cordillera del Himalaya.",
+      "explanation": "Está en la frontera entre Nepal y China y mide 8.849 m."
+    },
+    {
+      "id": 20,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "Sídney es la capital de Australia.",
+      "explanation": "La capital es Canberra, fundada como punto intermedio entre Sídney y Melbourne."
+    },
+    {
+      "id": 21,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "El desierto de Atacama está entre los lugares más secos del planeta.",
+      "explanation": "Hay estaciones meteorológicas en Atacama que casi nunca han registrado lluvia."
+    },
+    {
+      "id": 22,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "El océano Atlántico es el más grande de la Tierra.",
+      "explanation": "El más grande es el Pacífico: cubre cerca de un tercio de la superficie del planeta."
+    },
+    {
+      "id": 23,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "Rusia es el país más extenso del mundo.",
+      "explanation": "Supera los 17 millones de km², casi el doble que Canadá, el segundo."
+    },
+    {
+      "id": 24,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "La línea del ecuador atraviesa México.",
+      "explanation": "Pasa por Ecuador, Colombia y Brasil, entre otros. México está por completo en el hemisferio norte."
+    },
+    {
+      "id": 25,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "En Kotlin, Java y Python el primer elemento de una lista tiene índice 0.",
+      "explanation": "Los tres cuentan desde cero: el índice indica cuántos elementos hay que saltar desde el inicio."
+    },
+    {
+      "id": 26,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "Un bucle while siempre ejecuta su cuerpo al menos una vez.",
+      "explanation": "Evalúa la condición antes de cada vuelta: si es falsa de entrada, no se ejecuta nunca. El que corre al menos una vez es do-while."
+    },
+    {
+      "id": 27,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "Una función recursiva necesita un caso base para terminar.",
+      "explanation": "Sin un caso que no vuelva a llamarse a sí mismo, la recursión sigue hasta agotar la pila de llamadas."
+    },
+    {
+      "id": 28,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "Un byte tiene 16 bits.",
+      "explanation": "Tiene 8 bits, que permiten 256 valores distintos."
+    },
+    {
+      "id": 29,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "La búsqueda binaria requiere que los datos estén ordenados.",
+      "explanation": "Descarta la mitad en cada paso comparando con el elemento central, y eso solo es válido si están ordenados."
+    },
+    {
+      "id": 30,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "El número binario 101 equivale a 7 en decimal.",
+      "explanation": "Equivale a 5: 1·4 + 0·2 + 1·1. El 7 se escribe 111."
+    },
+    {
+      "id": 31,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "En Kotlin, una variable declarada con val no se puede reasignar.",
+      "explanation": "val es de solo lectura y var permite reasignar. Si val apunta a un objeto mutable, el objeto sí puede cambiar por dentro.",
+      "reference": "kotlinlang.org/docs/basic-syntax.html"
+    },
+    {
+      "id": 32,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "En Kotlin, una variable de tipo String puede contener null.",
+      "explanation": "String no admite null. Para permitirlo hay que declararla como String?, y el compilador obliga a revisar el null antes de usarla.",
+      "reference": "kotlinlang.org/docs/null-safety.html"
+    },
+    {
+      "id": 33,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "Una data class genera equals, hashCode y toString a partir de las propiedades de su constructor primario.",
+      "explanation": "Por eso dos data class con los mismos valores son iguales con ==, aunque sean objetos distintos.",
+      "reference": "kotlinlang.org/docs/data-classes.html"
+    },
+    {
+      "id": 34,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "En Kotlin, el operador == compara referencias.",
+      "explanation": "== compara igualdad estructural (llama a equals). Las referencias se comparan con ===.",
+      "reference": "kotlinlang.org/docs/equality.html"
+    },
+    {
+      "id": 35,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "En Kotlin, when puede usarse como una expresión que devuelve un valor.",
+      "explanation": "Por ejemplo, val tipo = when (n) { 0 -> \"cero\" else -> \"otro\" }. Usado así, debe cubrir todos los casos."
+    },
+    {
+      "id": 36,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "Cada corrutina de Kotlin crea un hilo nuevo del sistema operativo.",
+      "explanation": "Las corrutinas son más livianas que los hilos: miles comparten unos pocos hilos y, al suspenderse, dejan el hilo libre para otras.",
+      "reference": "kotlinlang.org/docs/coroutines-basics.html"
+    },
+    {
+      "id": 37,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "git commit guarda en el historial local lo que está en el área de preparación.",
+      "explanation": "Solo entra lo que agregaste con git add. Lo demás sigue como cambio pendiente."
+    },
+    {
+      "id": 38,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "git push descarga los cambios del repositorio remoto.",
+      "explanation": "push envía tus commits al remoto. Para traer cambios se usa git fetch o git pull."
+    },
+    {
+      "id": 39,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "Una rama de Git es un puntero móvil a un commit.",
+      "explanation": "Por eso crear una rama es instantáneo: no copia archivos, solo crea una referencia.",
+      "reference": "Pro Git, capítulo «Ramificaciones en Git»"
+    },
+    {
+      "id": 40,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "git status modifica los archivos del directorio de trabajo.",
+      "explanation": "Solo informa: qué cambió, qué está preparado y qué archivos no están versionados."
+    },
+    {
+      "id": 41,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "El archivo .gitignore indica qué archivos no deben versionarse.",
+      "explanation": "Afecta solo a archivos que aún no están en seguimiento: uno ya confirmado sigue versionado aunque se agregue al .gitignore."
+    },
+    {
+      "id": 42,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "Un commit de Git se identifica por un número correlativo.",
+      "explanation": "Se identifica por un hash calculado a partir de su contenido y sus metadatos. Cambiar cualquier detalle produce otro hash."
+    },
+    {
+      "id": 43,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La Primera Guerra Mundial terminó en 1918.",
+      "explanation": "El armisticio se firmó el 11 de noviembre de 1918."
+    },
+    {
+      "id": 44,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "La imprenta de tipos móviles se difundió en Europa gracias a Johannes Gutenberg.",
+      "explanation": "Gutenberg desarrolló su imprenta en torno a 1450 en Maguncia."
+    },
+    {
+      "id": 45,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": true,
+      "text": "El muro de Berlín cayó en 1989.",
+      "explanation": "Se abrió la frontera el 9 de noviembre de 1989."
+    },
+    {
+      "id": 46,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "Cristóbal Colón llegó a América por primera vez en 1592.",
+      "explanation": "La primera llegada fue en 1492."
+    },
+    {
+      "id": 47,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "Las pirámides de Giza fueron construidas por el Imperio romano.",
+      "explanation": "Son del Antiguo Egipto, de hace unos 4.500 años."
+    },
+    {
+      "id": 48,
+      "program": "demo-cultura",
+      "module": "HISTORIA",
+      "isTrue": false,
+      "text": "La Segunda Guerra Mundial comenzó en 1914.",
+      "explanation": "Comenzó en 1939. 1914 es el inicio de la Primera Guerra Mundial."
+    },
+    {
+      "id": 49,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "El agua hierve a 100 °C al nivel del mar.",
+      "explanation": "A una presión de 1 atmósfera el punto de ebullición del agua es 100 °C."
+    },
+    {
+      "id": 50,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "La Tierra tarda aproximadamente 365 días en dar una vuelta al Sol.",
+      "explanation": "Por eso el año tiene 365 días, más uno extra cada cuatro años."
+    },
+    {
+      "id": 51,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": true,
+      "text": "El ADN tiene forma de doble hélice.",
+      "explanation": "Lo describieron Watson y Crick en 1953."
+    },
+    {
+      "id": 52,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "El sonido viaja más rápido que la luz.",
+      "explanation": "La luz viaja a unos 300.000 km/s; el sonido, a unos 343 m/s en el aire."
+    },
+    {
+      "id": 53,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "El oxígeno es el gas más abundante en la atmósfera terrestre.",
+      "explanation": "El más abundante es el nitrógeno, cerca del 78 %."
+    },
+    {
+      "id": 54,
+      "program": "demo-cultura",
+      "module": "CIENCIA",
+      "isTrue": false,
+      "text": "Los humanos tienen cuatro pulmones.",
+      "explanation": "Tenemos dos pulmones."
+    },
+    {
+      "id": 55,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "El río Amazonas atraviesa Brasil.",
+      "explanation": "Nace en los Andes peruanos y desemboca en el océano Atlántico, en Brasil."
+    },
+    {
+      "id": 56,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "Canberra es la capital de Australia.",
+      "explanation": "Sídney es más grande, pero la capital es Canberra."
+    },
+    {
+      "id": 57,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": true,
+      "text": "El monte Everest está en la cordillera del Himalaya.",
+      "explanation": "Se ubica en la frontera entre Nepal y el Tíbet (China)."
+    },
+    {
+      "id": 58,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "El desierto del Sahara está en Asia.",
+      "explanation": "Está en el norte de África."
+    },
+    {
+      "id": 59,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "Brasil es el país con más habitantes de Sudamérica y habla español.",
+      "explanation": "Brasil es el más poblado de Sudamérica, pero su idioma oficial es el portugués."
+    },
+    {
+      "id": 60,
+      "program": "demo-cultura",
+      "module": "GEOGRAFIA",
+      "isTrue": false,
+      "text": "El océano Atlántico es el más grande del mundo.",
+      "explanation": "El más grande es el Pacífico."
+    },
+    {
+      "id": 61,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "Una variable guarda un valor al que se accede por su nombre.",
+      "explanation": "Es el uso básico de una variable en cualquier lenguaje."
+    },
+    {
+      "id": 62,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "Un bucle permite repetir un bloque de instrucciones.",
+      "explanation": "for y while son bucles típicos."
+    },
+    {
+      "id": 63,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": true,
+      "text": "Un algoritmo es una secuencia finita de pasos para resolver un problema.",
+      "explanation": "Es la definición clásica de algoritmo."
+    },
+    {
+      "id": 64,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "Un compilador y un editor de texto cumplen la misma función.",
+      "explanation": "El compilador traduce el código fuente a otro lenguaje o a código ejecutable; el editor solo sirve para escribirlo."
+    },
+    {
+      "id": 65,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "En un arreglo (array) el primer elemento suele estar en la posición 1 en la mayoría de los lenguajes.",
+      "explanation": "En la mayoría de los lenguajes el primer índice es 0."
+    },
+    {
+      "id": 66,
+      "program": "demo-programacion",
+      "module": "BASICO",
+      "isTrue": false,
+      "text": "Un error de sintaxis se detecta solo al ejecutar el programa en producción.",
+      "explanation": "Los errores de sintaxis los detecta el compilador o el intérprete antes de que el programa corra."
+    },
+    {
+      "id": 67,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "En Kotlin, val declara una referencia que no se puede reasignar.",
+      "explanation": "var declara una referencia reasignable."
+    },
+    {
+      "id": 68,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "Kotlin distingue en su sistema de tipos entre tipos que admiten null y los que no.",
+      "explanation": "String no admite null; String? sí."
+    },
+    {
+      "id": 69,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": true,
+      "text": "Una data class genera automáticamente equals, hashCode, toString y copy.",
+      "explanation": "Es una de sus ventajas principales para modelar datos."
+    },
+    {
+      "id": 70,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "Kotlin solo se puede usar para programar Android.",
+      "explanation": "También se usa en servidores, escritorio, multiplataforma y scripts."
+    },
+    {
+      "id": 71,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "En Kotlin hay que terminar cada línea con punto y coma obligatoriamente.",
+      "explanation": "El punto y coma es opcional."
+    },
+    {
+      "id": 72,
+      "program": "demo-programacion",
+      "module": "KOTLIN",
+      "isTrue": false,
+      "text": "El operador ?. lanza una excepción si el valor es null.",
+      "explanation": "?. es la llamada segura: devuelve null en vez de lanzar. La excepción la lanza !!."
+    },
+    {
+      "id": 73,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "git status muestra qué archivos han cambiado y cuáles están preparados para el commit.",
+      "explanation": "Es el comando de consulta más usado."
+    },
+    {
+      "id": 74,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "Una rama (branch) permite desarrollar una línea de cambios separada de main.",
+      "explanation": "Después se puede integrar con un merge."
+    },
+    {
+      "id": 75,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": true,
+      "text": "git clone copia un repositorio remoto con todo su historial.",
+      "explanation": "Crea una copia local completa."
+    },
+    {
+      "id": 76,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "git push descarga los cambios del remoto a tu máquina.",
+      "explanation": "git push envía tus commits al remoto; descargar es git fetch o git pull."
+    },
+    {
+      "id": 77,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "Hacer commit sube automáticamente los cambios a GitHub.",
+      "explanation": "Commit registra el cambio solo en tu repositorio local; hay que hacer push."
+    },
+    {
+      "id": 78,
+      "program": "demo-programacion",
+      "module": "GIT",
+      "isTrue": false,
+      "text": "Un archivo en .gitignore queda siempre protegido aunque ya estuviera versionado.",
+      "explanation": "Si ya estaba versionado, hay que quitarlo del índice (git rm --cached) para que Git lo ignore."
+    }
+  ]
+}

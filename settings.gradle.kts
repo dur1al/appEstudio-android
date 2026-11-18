@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Test-OS10-CCTV"
+rootProject.name = "appEstudio-android"
 include(":app")
