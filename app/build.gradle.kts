@@ -11,14 +11,8 @@ plugins {
     alias(libs.plugins.hilt.android)
 }
 
-// ---------------------------------------------------------------------------------------------
-// Contenido: programas, preguntas, glosario y lecciones viven fuera del código, en un paquete
-// JSON (ver docs/CONTENT_FORMAT.md). Se usa el primero que exista:
-//   1. -Pcontent.dir=<carpeta>   paquete explícito (relativo a la raíz del repo)
-//   2. content/local             tu paquete, ignorado por git
-//   3. content/sample            paquete demo versionado
+// Paquete de contenido (ver README.md): -Pcontent.dir, luego content/local, luego content/sample.
 // Si la carpeta elegida no tiene assets/, la app compila igual y muestra su estado vacío.
-// ---------------------------------------------------------------------------------------------
 val contentDir: File = providers.gradleProperty("content.dir").orNull?.let { rootProject.file(it) }
     ?: rootProject.file("content/local").takeIf { it.resolve("assets").isDirectory }
     ?: rootProject.file("content/sample")
@@ -28,16 +22,11 @@ logger.lifecycle(
     if (hasPackContent) "Contenido: ${contentAssetsDir.path}" else "Sin contenido en ${contentAssetsDir.path}: se compila vacía.",
 )
 
-// ---------------------------------------------------------------------------------------------
-// Marca: valores públicos y no secretos definidos en gradle.properties (brand.*).
-// Un fork los reemplaza ahí o en ~/.gradle/gradle.properties, sin tocar código.
-// ---------------------------------------------------------------------------------------------
+// Marca: valores públicos definidos en gradle.properties (brand.*).
 fun brandProperty(name: String): String = providers.gradleProperty("brand.$name").orNull
     ?: error("Falta brand.$name en gradle.properties")
 
-// ---------------------------------------------------------------------------------------------
 // Firma de release: keystore.properties (local, ignorado por git) o variables de entorno (CI).
-// ---------------------------------------------------------------------------------------------
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.isFile) file.inputStream().use { load(it) }
@@ -145,9 +134,7 @@ ksp {
     arg("room.generateKotlin", "true")
 }
 
-// ---------------------------------------------------------------------------------------------
-// Offline-first verificable: falla si alguna dependencia agrega permisos de red al manifest.
-// ---------------------------------------------------------------------------------------------
+// Falla en release si alguna dependencia declara android.permission.INTERNET en el manifest.
 abstract class VerifyNoNetworkPermissionTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
@@ -188,6 +175,35 @@ tasks.register("verifyNoInternetPermission") {
     group = "verification"
     description = "Alias de verifyReleaseNoNetworkPermission."
     dependsOn("verifyReleaseNoNetworkPermission")
+}
+
+// Comprueba que el tag de release coincida exactamente con v<versionName> antes de publicar.
+abstract class VerifyReleaseTagTask : DefaultTask() {
+    @get:Input
+    abstract val expectedTag: Property<String>
+
+    @get:Input
+    @get:Optional
+    abstract val actualTag: Property<String>
+
+    @TaskAction
+    fun verify() {
+        val expected = expectedTag.get()
+        val actual = actualTag.orNull?.trim().orEmpty()
+        if (actual.isEmpty()) {
+            throw GradleException("Pasa -Prelease.tag=vX.Y.Z para verificar el tag contra versionName ('$expected').")
+        }
+        if (actual != expected) {
+            throw GradleException("El tag '$actual' no coincide con versionName ('$expected'). Actualiza app/build.gradle.kts.")
+        }
+    }
+}
+
+tasks.register<VerifyReleaseTagTask>("verifyReleaseTag") {
+    group = "verification"
+    description = "Comprueba que -Prelease.tag coincida con v<versionName>."
+    expectedTag.set("v${android.defaultConfig.versionName}")
+    actualTag.set(providers.gradleProperty("release.tag"))
 }
 
 dependencies {

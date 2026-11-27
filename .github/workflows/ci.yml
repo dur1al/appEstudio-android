@@ -22,14 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # gradle/gradle-daemon-jvm.properties pide JetBrains Runtime 21: se instala el mismo
       - name: JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: jetbrains
           java-version: "21"
 
-      # Valida el wrapper (checksum) y cachea dependencias entre ejecuciones
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -53,6 +51,15 @@ jobs:
           ./gradlew
           -Pcontent.dir=content/examples/os10-cctv
           :app:testDebugUnitTest --tests "*ContentPackTest*"
+          --stacktrace
+
+      # La app debe compilar y pasar sus tests aunque no haya paquete de contenido
+      - name: Verificar compilación sin contenido
+        run: >-
+          ./gradlew
+          -Pcontent.dir=nonexistent
+          :app:testDebugUnitTest
+          :app:assembleDebug
           --stacktrace
 
       - name: Reportes de tests y lint

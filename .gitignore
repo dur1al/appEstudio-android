@@ -1,5 +1,5 @@
 # Paquetes de contenido propios. El repositorio solo versiona el demo de content/sample/
-# (ver docs/CONTENT_FORMAT.md).
+# y el ejemplo de content/examples/os10-cctv/ (ver README.md).
 /private-content/
 /content-private/
 /content/local/
@@ -39,6 +39,8 @@ build/
 output-metadata.json
 *.hprof
 *.bundle
+hs_err_pid*.log
+replay_pid*.log
 
 # IDEs y editores (se conserva el estilo de código compartido)
 .idea/*
