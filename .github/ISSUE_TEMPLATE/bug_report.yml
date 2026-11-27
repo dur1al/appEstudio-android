@@ -37,4 +37,4 @@ body:
       required: true
   - type: markdown
     attributes:
-      value: Para reportar una vulnerabilidad, no uses este formulario. Sigue SECURITY.md.
+      value: Para reportar una vulnerabilidad de seguridad, usa la pestaña Security del repositorio o escribe al correo de soporte del autor.

@@ -2,6 +2,25 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- Validación en tiempo de ejecución de URLs salientes (`UrlSafety.isAllowedWebUrl` y `UrlSafetyTest`) en `LinksScreen` y `BrandSignature`.
+- Pruebas automáticas de invariantes de arquitectura (`ArchitectureRulesTest`) para aislar `domain/`, evitar fugas de `data/local/` hacia `ui/` y exigir `TimeSource`.
+- Tarea Gradle `:app:verifyReleaseTag` para comprobar antes de empaquetar que el tag `v*` coincida con `versionName`.
+- Verificación de compilación y tests sin paquete de contenido (`-Pcontent.dir=nonexistent`) en CI.
+- Pruebas unitarias de `SettingsViewModelTest` y resiliencia de lectura ante `IOException` en `DataStoreManagerTest`.
+
+### Cambiado
+- Rediseño y mejoras de accesibilidad en pantallas de inicio, estudio, historial, tarjetas, glosario, lecciones, supervivencia y ajustes.
+- Pipeline de release (`.github/workflows/release.yml`) endurecido con `spotlessCheck`, `:app:lintDebug`, validación de `content/examples/os10-cctv`, verificación de tag y publicación de huella SHA-256 en las notas.
+- Documentación pública ampliada (`README.md`, `SECURITY.md`, `docs/ARCHITECTURE.md`) y restauración de gobernanza (`.github/CODEOWNERS`, `.github/dependabot.yml`).
+
+### Corregido
+- Reinicio de progreso atómico en Room mediante `@Transaction` en `QuizDao.resetProgress()`.
+- Recuperación segura con `emptyPreferences()` ante `IOException` al leer DataStore en `DataStoreManager`.
+- Protección del fallback de navegador en `openPlayStore` para dispositivos sin tienda ni navegador instalado.
+
 ## [1.0.0] — 2026-11-18
 
 Primera versión de App Estudio. Parte del código de Test OS-10 v1.4.0, una app de un solo temario, y lo convierte en una app de estudio para cualquier materia. El banco de aquella app (OS-10 y CCTV) se publica como ejemplo en `content/examples/os10-cctv/`.

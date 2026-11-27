@@ -139,6 +139,11 @@ Las consultas con listas de ids (`getQuestionsByIds`, `deleteQuestionsByIds`) se
 **Decisión.** Gradle agrega como assets `-Pcontent.dir`, `content/local` o `content/sample`, en ese orden.
 **Consecuencias.** Sirve a quien programa; quien no, depende de que alguien compile su app. Es el primer candidato del roadmap.
 
+### ADR-009 — Reglas de arquitectura y seguridad verificadas en tests y build
+
+**Decisión.** Los invariantes críticos se validan de forma automática: `ArchitectureRulesTest` comprueba el aislamiento de `domain/`, que `ui/` no importe `data/local/` y el uso de `TimeSource`; `UrlSafety` (`isAllowedWebUrl`) valida esquemas `http://`/`https://` tanto en `ContentValidator` como antes de abrir un `Intent`; `ThemeContrastTest` valida contraste AA; y `:app:verifyReleaseTag` comprueba que el tag de release coincida con `versionName`.
+**Consecuencias.** Los regresos de arquitectura o permisos no dependen de revisión manual en pull requests.
+
 ## 5. Dónde cambiar qué
 
 | Quiero... | Dónde |

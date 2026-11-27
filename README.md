@@ -1,147 +1,230 @@
 <p align="center">
-  <img src="docs/assets/logo-d1.svg" width="96" alt="Logo d1">
+  <img src="docs/assets/logo-d1.svg" width="96" alt="Logo d1 de App Estudio">
 </p>
 
 <h1 align="center">App Estudio</h1>
 
 <p align="center">
   <a href="https://github.com/dur1al/appEstudio-android/actions/workflows/ci.yml"><img src="https://github.com/dur1al/appEstudio-android/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/licencia-Apache%202.0-blue" alt="Apache 2.0">
+  <a href="https://github.com/dur1al/appEstudio-android/releases"><img src="https://img.shields.io/github/v/release/dur1al/appEstudio-android?label=release" alt="Último release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-Apache%202.0-blue" alt="Apache 2.0"></a>
   <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 7.0+">
+  <img src="https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.1">
 </p>
 
-Una base para armar tu propia app Android de estudio con afirmaciones de verdadero o falso, sin internet, sin cuentas y sin anuncios. Yo la hice para preparar el curso de guardia de seguridad OS-10 y el de operador CCTV. Después saqué el temario del código: ahora lo que estudias vive en cuatro archivos JSON y la misma app sirve para una licencia de conducir, un ramo o una certificación. Clonas el repo, pones tus preguntas y compilas.
+**App Estudio** es una aplicación base Android **offline-first** para estudiar mediante afirmaciones de verdadero o falso, sin cuentas, sin publicidad, sin analítica y sin permiso de internet.
 
-<!-- Capturas pendientes: inicio con selector de programa, simulacro, resultado por área, progreso. -->
+Nació para preparar el examen de guardia de seguridad OS-10 y operador CCTV en Chile; después se desacopló completamente el temario del código. Hoy funciona como una **plantilla y motor de estudio reutilizable**: cualquier materia, examen o certificación se define en archivos JSON externos elegidos al compilar, sin tocar Kotlin ni `strings.xml`.
 
-## Instalarla
+---
 
-1. Baja el `.apk` de la [última versión](https://github.com/dur1al/appEstudio-android/releases/latest).
-2. Ábrelo en el teléfono. Android te pedirá permitir instalar apps desde el navegador o el gestor de archivos que uses; es normal con cualquier APK de fuera de la tienda.
-3. Requiere Android 7.0 o superior.
+## Descargar y probar (APK)
 
-El APK que publico trae el paquete de demostración (cultura general y programación). Si quieres estudiar otra cosa, tienes que compilarla con tu contenido: sigue leyendo.
+El APK publicado en GitHub Releases compila con el **paquete de demostración** (`42` preguntas repartidas en Cultura general y Programación con Kotlin y Git, `10` términos de glosario y `2` lecciones) para que puedas instalarla y recorrer todas las pantallas de inmediato.
 
-Para comprobar que el archivo es el mío:
+1. Descarga `app-estudio-v*.apk` y `SHA256SUMS.txt` desde la [última versión en GitHub Releases](https://github.com/dur1al/appEstudio-android/releases/latest).
+2. Ábrelo en tu dispositivo Android (**7.0 / API 24 o superior**) y habilita la instalación desde el navegador o gestor de archivos.
+
+### Verificación de integridad y firma
+
+Verifica el hash SHA-256 del APK descargado contra `SHA256SUMS.txt` publicado en el release:
 
 ```powershell
-Get-FileHash .\app-estudio-v1.0.0.apk -Algorithm SHA256     # compáralo con SHA256SUMS.txt de la release
+# Windows (PowerShell)
+Get-FileHash .\app-estudio-v1.0.0.apk -Algorithm SHA256
 ```
 
-Huella SHA-256 del certificado de firma (compárala con `apksigner verify --print-certs`):
-
+```bash
+# Linux / macOS
+sha256sum -c SHA256SUMS.txt
 ```
+
+Para comprobar el certificado de firma con `apksigner` (`apksigner verify --print-certs`):
+
+```text
+Huella SHA-256 esperada del certificado de release:
 2f390e6b98415e71b652bcccce616241526752995538cc99a17e2f0a05795389
 ```
 
-## Qué hace
+> Contrasta siempre la huella contra la publicada en el cuerpo del release correspondiente.
 
-- **Programas.** Un paquete puede traer varios (por ejemplo "Licencia B" y "Licencia A"). Cambias de uno a otro desde Inicio y cada uno guarda su progreso aparte.
-- **Simulacro.** Cantidad de preguntas, minutos y porcentaje para aprobar los define el programa. Reparte las preguntas entre áreas y mitad verdaderas, mitad falsas, para que no se apruebe contestando siempre "Verdadero". Si Android cierra la app a medio examen, lo retomas.
-- **Práctica y repaso.** Rondas libres, por área, o solo con las preguntas que fallas más de lo que aciertas.
-- **Supervivencia y tarjetas.** Tres vidas y 30 segundos por pregunta, o leer, pensar y voltear.
-- **Glosario, lecciones y enlaces.** Los tres son opcionales: si el programa no los trae, no aparecen.
-- **Progreso.** Nota promedio, acierto por área y cuál es tu área más débil.
+---
 
-## Estudiar tus propias palabras
+## Qué incluye
 
-Esto es para quien programa un poco: hay que compilar la app, pero no hay que tocar código.
+- **Múltiples programas por paquete:** cambia entre programas desde Inicio; cada uno conserva su historial, rachas, estadísticas por área y repaso por separado.
+- **Simulacro de examen:** cantidad de preguntas, duración y porcentaje de aprobación configurables por programa; reparto proporcional por áreas (método del resto mayor), balance verdadero/falso (`ExamBlueprint`) y restauración del estado y temporizador si Android cierra la app en segundo plano.
+- **Práctica y repaso:** rondas libres, práctica enfocada por área y repaso inteligente priorizando las preguntas con mayor saldo de fallos.
+- **Supervivencia y tarjetas:** rondas con tres vidas y 30 segundos por afirmación, o tarjetas reversibles con autoevaluación.
+- **Material de apoyo opcional:** glosario con búsqueda y filtro por categoría, lecciones con autoevaluación y enlaces externos validados (`http://` / `https://`). Si un programa no declara lecciones o enlaces, sus accesos no se muestran.
+- **Progreso local y accesibilidad:** persistencia en Room y DataStore con sincronización por `id` sin borrar estadísticas al actualizar contenido, tema claro/oscuro/sistema y contraste WCAG 2.1 AA verificado en tests (`ThemeContrastTest`).
+- **Tolerancia a contenido vacío o inválido:** si un paquete falla la validación o no se incluye ninguno al compilar, la app abre en estado vacío controlado sin cerrar ni borrar progreso previo.
 
-```powershell
-git clone https://github.com/dur1al/appEstudio-android.git
-cd appEstudio-android
-Copy-Item -Recurse content\sample content\local      # tu paquete; git lo ignora
-```
+---
 
-Edita `content\local\assets\programs.json` para declarar qué quieres aprobar:
+## Usar tu propio temario (sin tocar código)
+
+Gradle selecciona el paquete de contenido en este orden de prioridad:
+1. `-Pcontent.dir=<ruta>`
+2. `content/local/` (ignorado por Git)
+3. `content/sample/` (paquete demo versionado)
+
+Si la carpeta seleccionada no contiene `assets/`, la app compila igualmente en estado vacío.
+
+### En 4 pasos
+
+1. Copia el paquete de muestra a `content/local`:
+
+   ```powershell
+   git clone https://github.com/dur1al/appEstudio-android.git
+   cd appEstudio-android
+   Copy-Item -Recurse content\sample content\local
+   ```
+
+2. Edita los JSON en `content/local/assets/` (los esquemas JSON para autocompletado y validación en el editor están en `content/schema/`):
+
+   | Archivo | Obligatorio | Contenido |
+   | --- | --- | --- |
+   | `programs.json` | Sí | `schemaVersion`, `contentVersion` y lista `programs` (`id`, `title`, `description`, `exam`, `modules`, `links`) |
+   | `questions.json` | Sí | Lista `questions` con `id` único y estable, `program`, `module`, `isTrue`, `text`, `explanation` y `reference` opcional |
+   | `glossary.json` | No | Arreglo de `{ term, definition, category, program? }` |
+   | `lessons.json` | No | `{ lessons: [...], quiz: [...] }` por programa |
+
+3. Valida el paquete con las mismas reglas que ejecuta la app al arrancar (`ContentValidator`):
+
+   ```powershell
+   .\gradlew.bat :app:testDebugUnitTest --tests "*ContentPackTest*"
+   ```
+
+4. Compila e instala en tu dispositivo:
+
+   ```powershell
+   .\gradlew.bat :app:installDebug
+   ```
+
+Referencia completa de esquema, reglas de validación y guía rápida: [`content/README.md`](content/README.md) y [`docs/CONTENT_FORMAT.md`](docs/CONTENT_FORMAT.md).
+
+<details>
+<summary>Ejemplo mínimo de <code>programs.json</code> y <code>questions.json</code></summary>
 
 ```json
 {
   "contentVersion": 1,
-  "programs": [{
-    "id": "licencia-b",
-    "title": "Licencia clase B",
-    "exam": { "questionCount": 35, "durationMinutes": 45, "passPercent": 80 },
-    "modules": [{ "code": "SENALES", "title": "Señales del tránsito" }]
-  }]
+  "programs": [
+    {
+      "id": "licencia-b",
+      "title": "Licencia clase B",
+      "exam": { "questionCount": 35, "durationMinutes": 45, "passPercent": 80 },
+      "modules": [{ "code": "SENALES", "title": "Señales del tránsito" }]
+    }
+  ]
 }
 ```
 
-y tus preguntas en `questions.json`. El `id` de cada una es un número que no debe cambiar nunca: es lo que guarda tus aciertos y fallos aunque después corrijas el texto.
-
 ```json
-{ "questions": [
-  { "id": 1, "program": "licencia-b", "module": "SENALES", "isTrue": false,
-    "text": "Una línea amarilla continua permite adelantar si no viene nadie.",
-    "explanation": "La línea continua prohíbe adelantar aunque el camino esté libre." }
-] }
+{
+  "questions": [
+    {
+      "id": 1,
+      "program": "licencia-b",
+      "module": "SENALES",
+      "isTrue": false,
+      "text": "Una línea amarilla continua permite adelantar si la vía está despejada.",
+      "explanation": "La línea continua prohíbe adelantar independientemente del tránsito visible."
+    }
+  ]
+}
 ```
 
-Valida antes de instalar y compila:
+Reglas críticas:
+- Nunca reutilices el `id` de una pregunta retirada, ya que almacena las estadísticas del estudiante.
+- Mantén la proporción de afirmaciones verdaderas cerca del 50 %; a partir del 65 %, `ContentValidator` emite una advertencia.
 
-```powershell
-.\gradlew.bat :app:testDebugUnitTest --tests "*ContentPackTest*"
-.\gradlew.bat :app:installDebug
-```
+</details>
 
-El validador avisa de ids repetidos, áreas que no existen, textos vacíos y bancos con demasiadas verdaderas. Un paquete con errores no se instala, y la app lo dice en vez de quedarse a medias. Todos los campos están en [`docs/CONTENT_FORMAT.md`](docs/CONTENT_FORMAT.md) y hay una guía más lenta en [`content/README.md`](content/README.md).
+---
 
-## Ejemplos incluidos
+## Adaptar como proyecto base (Fork / White-label)
 
-| Paquete | Qué es | Cómo compilarlo |
-| :--- | :--- | :--- |
-| [`content/sample`](content/sample/assets) | Demo inventado: cultura general y programación. Es lo que se usa por defecto. | `.\gradlew.bat :app:installDebug` |
-| [`content/examples/os10-cctv`](content/examples/os10-cctv) | El banco original: 544 preguntas de guardia OS-10 y CCTV (Chile), glosario y lecciones. | `.\gradlew.bat "-Pcontent.dir=content/examples/os10-cctv" :app:installDebug` |
+Si vas a usar **App Estudio** como base para publicar tu propia aplicación independiente:
 
-El de OS-10 es material de estudio mío, no oficial. La normativa cambia; contrástalo con el texto vigente.
+| Qué personalizar | Dónde cambiarlo | Notas |
+| --- | --- | --- |
+| Identificador de la app | `app/build.gradle.kts` (`applicationId`, `namespace`) | Obligatorio cambiar ambos en forks distribuidos |
+| Nombre, autor, web, soporte y Play Store | `gradle.properties` (`brand.*`) | Se inyectan como recursos Android en build time |
+| Paleta de colores | `app/src/main/java/com/dur1al/appestudio/ui/theme/Color.kt` | `ThemeContrastTest` verifica contraste WCAG AA automáticamente |
+| Ícono de lanzamiento y marca | `ic_launcher_*`, `ic_brand_d1.xml` y `mipmap-*` | Reemplazar el logo `d1` |
+| Atribución legal | `NOTICE` | Conservar según Apache 2.0 sección 4(d) |
 
-Gradle busca el paquete en este orden: `-Pcontent.dir`, luego `content/local`, luego `content/sample`.
+Revisa [`TRADEMARKS.md`](TRADEMARKS.md) antes de distribuir una compilación propia.
 
-## Por qué está hecha así
+---
 
-- **Sin permiso de internet, y se comprueba.** La tarea `verifyNoInternetPermission` lee el manifest final de release y falla si alguna dependencia agrega `INTERNET`. Corre en CI.
-- **El contenido se elige al compilar, no en el teléfono.** Así la app no necesita permisos de archivos y el CI puede validar el banco antes de que llegue a nadie. El costo es que quien no programa no puede cargar el suyo; importar paquetes desde la app es lo siguiente que haría.
-- **Tres capas.** `ui`, `domain` (Kotlin puro) y `data`; las dependencias apuntan a `domain`. Cada pantalla tiene un ViewModel con un único `StateFlow`.
-- **El tiempo es inyectable** (`TimeSource`), por eso el temporizador del examen se prueba sin esperar.
-- **La base de datos (Room) parte en la versión 1.** Los programas no se guardan en ella: son contenido del APK.
+## Paquetes incluidos
 
-Los diagramas y las decisiones con sus alternativas están en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) y [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md).
+| Paquete | Descripción | Comando |
+| --- | --- | --- |
+| `content/sample` | Paquete de muestra (`42` preguntas en 2 programas, `10` términos de glosario, `2` lecciones) | `.\gradlew.bat :app:installDebug` |
+| `content/examples/os10-cctv` | Banco de ejemplo OS-10 y operador CCTV (`544` preguntas, `55` términos y `6` lecciones) | `.\gradlew.bat "-Pcontent.dir=content/examples/os10-cctv" :app:installDebug` |
 
-Stack: Kotlin, Jetpack Compose con Material 3, Hilt, Room, DataStore, kotlinx.serialization, JUnit 4. `minSdk` 24, `targetSdk` 36.
+El banco de ejemplo OS-10/CCTV es material de estudio personal, no oficial ni afiliado a organismos públicos; contrasta cualquier referencia legal con la normativa vigente.
 
-## Desarrollo
+---
 
-Necesitas Android Studio (usa su JetBrains Runtime 21) y el SDK 36. En Windows, si `JAVA_HOME` no está definido:
+## Arquitectura y garantías de ingeniería
+
+Stack: **Kotlin 2.1**, **Jetpack Compose + Material 3**, **Hilt (KSP)**, **Room**, **DataStore Preferences**, **kotlinx.serialization**, **Navigation Compose** con rutas tipadas, **Spotless (ktlint)** y **JUnit 4 + kotlinx-coroutines-test**. Requiere **JDK 21** y **Android SDK 36** (`minSdk 24`, `targetSdk 36`).
+
+Capas en `app/src/main/java/com/dur1al/appestudio/`:
+- `domain/`: modelos puros, contratos de repositorio, lógica de examen (`ExamBlueprint`, `ExamRules`), validación de paquetes (`ContentValidator`), sincronización (`ContentSync`) y validación de URLs (`UrlSafety`). Sin dependencias de Android.
+- `data/`: decodificación tolerante de JSON (`ContentSource`, `ContentPackLoader`, `ContentPackProvider`), base Room v1 (`QuizDatabase`, `ContentSeeder`) e implementaciones de repositorio.
+- `ui/`: pantallas Compose, componentes compartidos, tema claro/oscuro y ViewModels con un único `StateFlow<UiState>` inmutable recogido con `collectAsStateWithLifecycle()`.
+
+Garantías automatizadas en cada CI y release:
+- **Offline verificable:** `:app:verifyNoInternetPermission` inspecciona el manifest fusionado de release y falla si alguna dependencia agrega `android.permission.INTERNET`.
+- **Fronteras de capas:** `ArchitectureRulesTest` verifica que `domain/` no importe `android.*`, `androidx.*` o `R`, que `ui/` no acceda a `data/local/`, y que no se use `System.currentTimeMillis()` ni `SystemClock` en lugar de `TimeSource`.
+- **Contraste accesible:** `ThemeContrastTest` valida pares texto/fondo en temas claro y oscuro.
+- **Integridad de release:** `:app:verifyReleaseTag` exige coincidencia exacta entre el tag `v*` y `versionName`.
+
+Consulta el detalle técnico y ADRs en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) y los diagramas Mermaid en [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md).
+
+---
+
+## Desarrollo y publicación
+
+En Windows (PowerShell), si `JAVA_HOME` o `ANDROID_HOME` no están definidos:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
 ```
 
-| Para | Comando |
-| :--- | :--- |
-| Verificar todo (lo mismo que CI) | `.\gradlew.bat spotlessCheck :app:lintDebug :app:testDebugUnitTest :app:verifyNoInternetPermission` |
-| Dar formato | `.\gradlew.bat spotlessApply` |
-| Probar la app sin contenido | `.\gradlew.bat "-Pcontent.dir=nonexistent" :app:installDebug` |
-| APK de release firmado | `.\gradlew.bat :app:assembleRelease` (necesita `keystore.properties`, ver más abajo) |
+| Tarea | Windows (PowerShell) | Linux / macOS |
+| --- | --- | --- |
+| Verificación completa (CI) | `.\gradlew.bat spotlessCheck :app:lintDebug :app:testDebugUnitTest :app:verifyNoInternetPermission` | `./gradlew spotlessCheck :app:lintDebug :app:testDebugUnitTest :app:verifyNoInternetPermission` |
+| Aplicar formato (Spotless/ktlint) | `.\gradlew.bat spotlessApply` | `./gradlew spotlessApply` |
+| Validar paquete de contenido | `.\gradlew.bat :app:testDebugUnitTest --tests "*ContentPackTest*"` | `./gradlew :app:testDebugUnitTest --tests "*ContentPackTest*"` |
+| Compilar y probar sin contenido | `.\gradlew.bat "-Pcontent.dir=nonexistent" :app:testDebugUnitTest :app:assembleDebug` | `./gradlew -Pcontent.dir=nonexistent :app:testDebugUnitTest :app:assembleDebug` |
+| Compilar APK debug | `.\gradlew.bat :app:assembleDebug` | `./gradlew :app:assembleDebug` |
+| Compilar bundle release | `.\gradlew.bat :app:bundleRelease` | `./gradlew :app:bundleRelease` |
 
-### Firmar un release
+### Firma y pipeline de Release
+
+Para firmar localmente (sin versionar secretos; `keystore.properties` y `*.jks` están ignorados por Git):
 
 ```powershell
 keytool -genkeypair -v -keystore app\release.jks -alias appestudio -keyalg RSA -keysize 4096 -validity 10000
-Copy-Item keystore.properties.template keystore.properties     # completa tus datos
+Copy-Item keystore.properties.template keystore.properties
 ```
 
-`keystore.properties` y `*.jks` están en `.gitignore`. Guarda una copia del keystore fuera del repo: si lo pierdes, nadie podrá actualizar la app instalada. En CI, `release.yml` firma con los secrets `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` y `SIGNING_KEY_PASSWORD` cuando subes un tag `v*`.
+En GitHub Actions, [`.github/workflows/release.yml`](.github/workflows/release.yml) se dispara al publicar un tag `v*` coincidente con `versionName`, ejecuta todas las compuertas de calidad (`verifyReleaseTag`, `spotlessCheck`, `lintDebug`, `testDebugUnitTest`, `verifyNoInternetPermission`, validación de `os10-cctv`), firma el APK con los secrets `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` y `SIGNING_KEY_PASSWORD`, verifica el certificado con `apksigner` y publica el APK junto a `SHA256SUMS.txt`.
 
-## Limitaciones
+---
 
-- Solo verdadero o falso.
-- Interfaz en español, sin traducciones.
-- No hay pruebas instrumentadas de interfaz; la lógica está cubierta con pruebas JVM.
-- Todavía no hay capturas en este README.
+## Comunidad, seguridad y licencia
 
-Para colaborar, mira [`CONTRIBUTING.md`](CONTRIBUTING.md). Las vulnerabilidades, por [`SECURITY.md`](SECURITY.md).
-
-## Licencia
-
-Código bajo [Apache 2.0](LICENSE). El nombre, el logo d1 y la identidad del autor quedan fuera de la licencia: ver [`TRADEMARKS.md`](TRADEMARKS.md) y [`NOTICE`](NOTICE).
+- **Contribuir:** revisa [`CONTRIBUTING.md`](CONTRIBUTING.md) y el [`Código de Conducta`](CODE_OF_CONDUCT.md).
+- **Seguridad:** para reportar vulnerabilidades sigue [`SECURITY.md`](SECURITY.md) (no abras issues públicos).
+- **Cambios:** historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
+- **Licencia:** código fuente bajo [Apache 2.0](LICENSE). El nombre **App Estudio**, el logo `d1` y la identidad **dur1al** quedan excluidos de la licencia según la sección 6 de Apache 2.0, [`TRADEMARKS.md`](TRADEMARKS.md) y [`NOTICE`](NOTICE).
