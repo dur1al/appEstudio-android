@@ -27,12 +27,11 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.dur1al.appestudio.R
+import com.dur1al.appestudio.domain.content.isAllowedWebUrl
 
 /**
- * Firma de autoría: logo d1 y "Hecho por <autor>", enlazada al sitio del autor.
- *
- * El autor y la URL salen de `brand.author` y `brand.websiteUrl` en gradle.properties, así que
- * un fork cambia la firma sin tocar código. Ver TRADEMARKS.md antes de redistribuir.
+ * Firma de autoría: logo d1 y "Hecho por <autor>", enlazada al sitio configurado en
+ * `brand.author` y `brand.websiteUrl` dentro de `gradle.properties`.
  */
 @Composable
 fun BrandSignature(modifier: Modifier = Modifier) {
@@ -45,7 +44,6 @@ fun BrandSignature(modifier: Modifier = Modifier) {
             .heightIn(min = 48.dp)
             .semantics { contentDescription = linkDescription },
     ) {
-        // Decorativo: el texto y la descripción del enlace ya nombran al autor
         Image(painterResource(R.drawable.ic_brand_d1), contentDescription = null, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
         Text(
@@ -58,11 +56,12 @@ fun BrandSignature(modifier: Modifier = Modifier) {
     }
 }
 
-/** Abre [url] en el navegador. Si no hay ninguno instalado, no hace nada. */
+/** Abre [url] en el navegador si el esquema es web y existe un manejador instalado. */
 fun Context.openUrl(url: String) {
+    if (!isAllowedWebUrl(url)) return
     try {
         startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     } catch (_: ActivityNotFoundException) {
-        // Sin navegador: la app sigue funcionando
+        // Sin navegador instalado: no interrumpir la app
     }
 }

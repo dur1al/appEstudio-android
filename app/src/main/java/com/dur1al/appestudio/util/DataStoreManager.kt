@@ -9,14 +9,17 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.dur1al.appestudio.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "app_settings")
 
@@ -26,7 +29,7 @@ data class UserPreferences(
     val hapticsEnabled: Boolean = true,
     val celebrationEffectsEnabled: Boolean = true,
     val hasReviewed: Boolean = false,
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
 
 /** Recibe el DataStore por constructor para poder usar uno temporal en los tests. */
@@ -46,13 +49,17 @@ class DataStoreManager(private val dataStore: DataStore<Preferences>) {
         private fun bestStreakKey(programId: String) = intPreferencesKey(BEST_STREAK_PREFIX + programId)
     }
 
+    private val safeData: Flow<Preferences> = dataStore.data.catch { error ->
+        if (error is IOException) emit(emptyPreferences()) else throw error
+    }
+
     /** id del programa elegido; null si nunca se eligió. Puede apuntar a un programa retirado. */
-    val activeProgramIdFlow: Flow<String?> = dataStore.data.map { it[ACTIVE_PROGRAM_KEY] }.distinctUntilChanged()
+    val activeProgramIdFlow: Flow<String?> = safeData.map { it[ACTIVE_PROGRAM_KEY] }.distinctUntilChanged()
 
     /** Mejor racha de Supervivencia en un programa: cada programa lleva la suya. */
-    fun bestStreakFlow(programId: String): Flow<Int> = dataStore.data.map { it[bestStreakKey(programId)] ?: 0 }.distinctUntilChanged()
+    fun bestStreakFlow(programId: String): Flow<Int> = safeData.map { it[bestStreakKey(programId)] ?: 0 }.distinctUntilChanged()
 
-    val userPreferencesFlow: Flow<UserPreferences> = dataStore.data.map { preferences ->
+    val userPreferencesFlow: Flow<UserPreferences> = safeData.map { preferences ->
         UserPreferences(
             animationsEnabled = preferences[ANIMATIONS_ENABLED_KEY] ?: true,
             hapticsEnabled = preferences[HAPTICS_ENABLED_KEY] ?: true,
@@ -60,7 +67,7 @@ class DataStoreManager(private val dataStore: DataStore<Preferences>) {
             hasReviewed = preferences[HAS_REVIEWED_KEY] ?: false,
             themeMode = preferences[THEME_MODE_KEY]
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
-                ?: ThemeMode.DARK,
+                ?: ThemeMode.SYSTEM,
         )
     }.distinctUntilChanged()
 
@@ -107,10 +114,10 @@ class DataStoreManager(private val dataStore: DataStore<Preferences>) {
         }
     }
 
-    suspend fun getContentVersion(): Int = dataStore.data.first()[CONTENT_VERSION_KEY] ?: 0
+    suspend fun getContentVersion(): Int = safeData.first()[CONTENT_VERSION_KEY] ?: 0
 
     /** Huella del paquete instalado (ver ContentSync); null si nunca se registró. */
-    suspend fun getContentFingerprint(): Int? = dataStore.data.first()[CONTENT_FINGERPRINT_KEY]
+    suspend fun getContentFingerprint(): Int? = safeData.first()[CONTENT_FINGERPRINT_KEY]
 
     suspend fun setInstalledContent(version: Int, fingerprint: Int) {
         dataStore.edit { preferences ->

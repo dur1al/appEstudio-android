@@ -49,6 +49,7 @@ import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dur1al.appestudio.R
+import com.dur1al.appestudio.domain.content.isAllowedWebUrl
 import com.dur1al.appestudio.domain.model.ProgramLink
 import com.dur1al.appestudio.ui.viewmodel.StudyViewModel
 import kotlinx.coroutines.launch
@@ -67,6 +68,7 @@ fun LinksScreen(onBack: () -> Unit, viewModel: StudyViewModel = hiltViewModel())
     val noBrowser = stringResource(R.string.links_no_browser)
 
     fun open(link: ProgramLink) {
+        if (!isAllowedWebUrl(link.url)) return
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, link.url.toUri()))
         } catch (_: ActivityNotFoundException) {
@@ -82,9 +84,13 @@ fun LinksScreen(onBack: () -> Unit, viewModel: StudyViewModel = hiltViewModel())
             TopAppBar(
                 title = {
                     Column {
-                        Text(stringResource(R.string.links_title), fontWeight = FontWeight.Black)
+                        Text(
+                            stringResource(R.string.links_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
                         state.program?.let {
-                            Text(it.title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(it.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 },
@@ -93,7 +99,10 @@ fun LinksScreen(onBack: () -> Unit, viewModel: StudyViewModel = hiltViewModel())
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                ),
             )
         },
     ) { padding ->

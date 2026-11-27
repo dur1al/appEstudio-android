@@ -17,6 +17,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.migration.Migration
 import com.dur1al.appestudio.domain.model.ModuleStat
 import kotlinx.coroutines.flow.Flow
@@ -181,6 +182,12 @@ interface QuizDao {
 
     @Query("UPDATE questions SET timesFailed = 0, timesCorrect = 0, lastAnsweredAt = 0")
     suspend fun resetQuestionStats()
+
+    @Transaction
+    suspend fun resetProgress() {
+        clearAttempts()
+        resetQuestionStats()
+    }
 }
 
 @Database(

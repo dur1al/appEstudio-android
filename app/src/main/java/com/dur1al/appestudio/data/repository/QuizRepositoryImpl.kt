@@ -128,7 +128,6 @@ class QuizRepositoryImpl @Inject constructor(
     }
 
     override suspend fun resetProgress() {
-        dao.clearAttempts()
-        dao.resetQuestionStats()
+        dao.resetProgress()
     }
 }

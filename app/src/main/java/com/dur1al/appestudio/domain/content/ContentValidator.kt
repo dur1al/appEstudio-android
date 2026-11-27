@@ -23,8 +23,6 @@ object ContentValidator {
     /** Sobre esta proporción de verdaderas, responder siempre "Verdadero" empieza a rendir. */
     const val MAX_TRUE_RATIO = 0.65
 
-    private val WEB_URL = Regex("^https?://\\S+$", RegexOption.IGNORE_CASE)
-
     fun validate(pack: ContentPack): List<ContentIssue> = buildList {
         fun error(message: String) = add(ContentIssue(IssueSeverity.ERROR, message))
         fun warning(message: String) = add(ContentIssue(IssueSeverity.WARNING, message))
@@ -99,7 +97,7 @@ object ContentValidator {
             if (passPercent !in 1..100) add("El porcentaje de aprobación de \"$id\" debe estar entre 1 y 100.")
         }
         program.links.duplicatesBy { it.url }.forEach { add("El enlace $it está repetido en \"$id\".") }
-        program.links.filterNot { WEB_URL.matches(it.url) }
+        program.links.filterNot { isAllowedWebUrl(it.url) }
             .forEach { add("El enlace \"${it.url}\" de \"$id\" no es una dirección web (http o https).") }
     }
 

@@ -14,13 +14,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.dur1al.appestudio.R
+import com.dur1al.appestudio.ui.theme.feedback
 
 fun openPlayStore(context: Context) {
     val packageName = context.packageName
@@ -31,10 +31,12 @@ fun openPlayStore(context: Context) {
         }
         context.startActivity(intent)
     }.onFailure {
-        val intent = Intent(Intent.ACTION_VIEW, context.getString(R.string.play_store_web_url, packageName).toUri()).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching {
+            val intent = Intent(Intent.ACTION_VIEW, context.getString(R.string.play_store_web_url, packageName).toUri()).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
         }
-        context.startActivity(intent)
     }
 }
 
@@ -50,7 +52,7 @@ fun ReviewPromptDialog(onDismiss: () -> Unit, onConfirmReview: () -> Unit) {
                 Icon(
                     imageVector = Icons.Default.Star,
                     contentDescription = null,
-                    tint = Color(0xFFFFB300),
+                    tint = MaterialTheme.feedback.warningContent,
                     modifier = Modifier.size(28.dp),
                 )
                 Spacer(Modifier.width(8.dp))
