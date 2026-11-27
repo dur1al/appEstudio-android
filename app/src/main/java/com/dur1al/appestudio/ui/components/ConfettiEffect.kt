@@ -7,11 +7,13 @@ package com.dur1al.appestudio.ui.components
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import com.dur1al.appestudio.ui.theme.feedback
 import kotlin.random.Random
 
 private data class Particle(
@@ -25,13 +27,22 @@ private data class Particle(
 
 @Composable
 fun ConfettiEffect(modifier: Modifier = Modifier, particleCount: Int = 50) {
-    val particles = remember {
+    val scheme = MaterialTheme.colorScheme
+    val feedback = MaterialTheme.feedback
+    val particles = remember(
+        scheme.primary,
+        scheme.secondary,
+        scheme.tertiary,
+        feedback.warning,
+        feedback.danger,
+        particleCount,
+    ) {
         val colors = listOf(
-            Color(0xFF7C4DFF),
-            Color(0xFF4DB6AC),
-            Color(0xFFFFB300),
-            Color(0xFFE57373),
-            Color(0xFF64B5F6),
+            scheme.primary,
+            scheme.secondary,
+            scheme.tertiary,
+            feedback.warning,
+            feedback.danger,
         )
         List(particleCount) {
             Particle(

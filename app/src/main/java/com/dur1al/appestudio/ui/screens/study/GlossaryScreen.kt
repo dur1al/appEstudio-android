@@ -4,8 +4,7 @@
  */
 package com.dur1al.appestudio.ui.screens.study
 
-import androidx.compose.animation.*
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,11 +45,11 @@ fun GlossaryScreen(onBack: () -> Unit, viewModel: GlossaryViewModel = hiltViewMo
                     Column {
                         Text(
                             stringResource(R.string.glossary_title),
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
                             stringResource(R.string.glossary_subtitle),
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -60,13 +59,12 @@ fun GlossaryScreen(onBack: () -> Unit, viewModel: GlossaryViewModel = hiltViewMo
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.action_back),
-                            tint = accentColor,
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
                 ),
             )
         },
@@ -90,7 +88,6 @@ fun GlossaryScreen(onBack: () -> Unit, viewModel: GlossaryViewModel = hiltViewMo
                     totalCount = uiState.terms.size,
                     selectedCategory = uiState.selectedCategory,
                     onCategorySelected = viewModel::onCategorySelected,
-                    accentColor = accentColor,
                 )
             }
 
@@ -108,19 +105,19 @@ fun GlossaryScreen(onBack: () -> Unit, viewModel: GlossaryViewModel = hiltViewMo
 
             if (uiState.isLoading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = accentColor)
+                    CircularProgressIndicator()
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(
                         items = uiState.filteredTerms,
                         key = { it.term },
                     ) { term ->
-                        GlossaryCard(term = term, accentColor = accentColor, showCategory = showCategories)
+                        GlossaryCard(term = term, showCategory = showCategories)
                     }
 
                     if (uiState.filteredTerms.isEmpty()) {
@@ -129,7 +126,7 @@ fun GlossaryScreen(onBack: () -> Unit, viewModel: GlossaryViewModel = hiltViewMo
                         }
                     }
 
-                    item { Spacer(modifier = Modifier.height(80.dp)) }
+                    item { Spacer(modifier = Modifier.height(32.dp)) }
                 }
             }
         }
@@ -145,7 +142,7 @@ fun SearchBar(query: String, onQueryChange: (String) -> Unit, accentColor: Color
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         placeholder = { Text(stringResource(R.string.glossary_search_placeholder)) },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = accentColor) },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
@@ -157,7 +154,8 @@ fun SearchBar(query: String, onQueryChange: (String) -> Unit, accentColor: Color
         singleLine = true,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = accentColor,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             focusedContainerColor = MaterialTheme.colorScheme.surface,
         ),
     )
@@ -169,12 +167,10 @@ fun CategorySelector(
     totalCount: Int,
     selectedCategory: String?,
     onCategorySelected: (String?) -> Unit,
-    accentColor: Color,
 ) {
     val chipColors = FilterChipDefaults.filterChipColors(
-        selectedContainerColor = accentColor,
-        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
+        selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
     )
     LazyRow(
         modifier = Modifier
@@ -206,24 +202,18 @@ fun CategorySelector(
 }
 
 @Composable
-fun GlossaryCard(term: GlossaryTerm, accentColor: Color, showCategory: Boolean = true) {
+fun GlossaryCard(term: GlossaryTerm, showCategory: Boolean = true) {
     var expanded by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-        ),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.25f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         onClick = { expanded = !expanded },
     ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -232,28 +222,29 @@ fun GlossaryCard(term: GlossaryTerm, accentColor: Color, showCategory: Boolean =
                 Text(
                     text = term.term,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = accentColor,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
 
                 if (showCategory) {
+                    Spacer(Modifier.width(8.dp))
                     Surface(
-                        color = accentColor.copy(alpha = 0.15f),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
                         shape = RoundedCornerShape(8.dp),
                     ) {
                         Text(
                             text = term.category,
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            color = accentColor,
-                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            fontWeight = FontWeight.Medium,
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = term.definition,
@@ -267,9 +258,9 @@ fun GlossaryCard(term: GlossaryTerm, accentColor: Color, showCategory: Boolean =
                 Text(
                     text = stringResource(R.string.glossary_see_more),
                     style = MaterialTheme.typography.labelSmall,
-                    color = accentColor,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 6.dp),
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
         }
@@ -292,7 +283,7 @@ private fun GlossaryEmptyState() {
         Text(
             stringResource(R.string.glossary_empty_msg),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.outline,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

@@ -68,8 +68,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
 
@@ -112,7 +112,6 @@ private fun AppEstudioNavHost(hapticsEnabled: Boolean) {
         bottomBar = {
             AppNavigationBar(
                 currentDestination = currentDestination,
-                accentColor = MaterialTheme.colorScheme.primary,
                 onNavigateToTab = { route -> navController.navigateToTab(route) },
                 isVisible = NavigationTab.isTopLevel(currentDestination),
                 hapticsEnabled = hapticsEnabled,
@@ -136,8 +135,6 @@ private fun AppEstudioNavHost(hapticsEnabled: Boolean) {
                 HomeScreen(
                     onStartQuiz = { count -> navController.navigateSafely(Screen.Quiz(count)) },
                     onStartExam = { navController.navigateSafely(Screen.Exam) },
-                    onOpenStudy = { navController.navigateToTab(Screen.StudyHub) },
-                    onOpenHistory = { navController.navigateToTab(Screen.History) },
                     onOpenSettings = { navController.navigateSafely(Screen.Settings) },
                 )
             }

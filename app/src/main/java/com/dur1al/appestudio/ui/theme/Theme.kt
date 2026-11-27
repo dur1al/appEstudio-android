@@ -4,6 +4,7 @@
  */
 package com.dur1al.appestudio.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -32,11 +33,11 @@ internal val DarkColors: ColorScheme = darkColorScheme(
     onSurface = DarkOnSurface,
     surfaceVariant = DarkSurfaceVariant,
     onSurfaceVariant = DarkOnSurfaceVariant,
-    surfaceContainerLowest = Color(0xFF060C08),
-    surfaceContainerLow = Color(0xFF0D1611),
-    surfaceContainer = Color(0xFF141F18),
+    surfaceContainerLowest = Color(0xFF0A0D0B),
+    surfaceContainerLow = Color(0xFF151917),
+    surfaceContainer = Color(0xFF1A1F1C),
     surfaceContainerHigh = DarkSurfaceVariant,
-    surfaceContainerHighest = Color(0xFF29362D),
+    surfaceContainerHighest = Color(0xFF2B322E),
     outline = DarkOutline,
     outlineVariant = DarkOutlineVariant,
 )
@@ -68,10 +69,9 @@ internal val LightColors: ColorScheme = lightColorScheme(
 )
 
 /**
- * Colores semánticos de acierto / error / advertencia.
- * - `success`, `danger`, `warning`: rellenos (botones, chips) con su color "on".
- * - `*Content`: texto e iconos sobre superficies; cambian según el tema para mantener
- *   contraste AA (un verde oscuro se lee mal sobre fondo negro y viceversa).
+ * Colores semánticos de acierto, error y advertencia.
+ * `success`, `danger`, `warning` se usan como rellenos con su color `on*`;
+ * `*Content` se usa para texto e íconos sobre superficies del tema.
  */
 @Immutable
 data class FeedbackColors(
@@ -86,7 +86,7 @@ data class FeedbackColors(
     val warningContent: Color,
 )
 
-private val DarkFeedbackColors = FeedbackColors(
+internal val DarkFeedbackColors = FeedbackColors(
     success = SuccessGreen,
     onSuccess = Color.White,
     successContent = Color(0xFF81C784),
@@ -98,7 +98,7 @@ private val DarkFeedbackColors = FeedbackColors(
     warningContent = WarningYellow,
 )
 
-private val LightFeedbackColors = FeedbackColors(
+internal val LightFeedbackColors = FeedbackColors(
     success = SuccessGreen,
     onSuccess = Color.White,
     successContent = SuccessGreen,
@@ -112,18 +112,13 @@ private val LightFeedbackColors = FeedbackColors(
 
 private val LocalFeedbackColors = staticCompositionLocalOf { DarkFeedbackColors }
 
-/** Acceso a los colores de feedback del tema actual: `MaterialTheme.feedback.success`. */
 val MaterialTheme.feedback: FeedbackColors
     @Composable
     @ReadOnlyComposable
     get() = LocalFeedbackColors.current
 
-/**
- * Tema de la app: un solo esquema, derivado del verde del logo d1, en claro y oscuro. Las barras del sistema se configuran en MainActivity con
- * enableEdgeToEdge según el tema efectivo, así no hay dos sitios peleando por sus colores.
- */
 @Composable
-fun AppEstudioTheme(darkTheme: Boolean = true, content: @Composable () -> Unit) {
+fun AppEstudioTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalFeedbackColors provides if (darkTheme) DarkFeedbackColors else LightFeedbackColors,
     ) {

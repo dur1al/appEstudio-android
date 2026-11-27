@@ -10,7 +10,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +21,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,8 +40,6 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TipsAndUpdates
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -79,6 +77,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dur1al.appestudio.R
 import com.dur1al.appestudio.domain.model.Lesson
 import com.dur1al.appestudio.domain.model.LessonQuizQuestion
+import com.dur1al.appestudio.ui.components.AnswerButtons
 import com.dur1al.appestudio.ui.components.ContentMissingState
 import com.dur1al.appestudio.ui.theme.feedback
 import com.dur1al.appestudio.ui.viewmodel.LessonsUiState
@@ -99,12 +98,12 @@ fun LessonsScreen(onBack: () -> Unit, viewModel: LessonsViewModel = hiltViewMode
                     Column {
                         Text(
                             stringResource(R.string.lessons_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Black,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
                         )
                         Text(
                             state.programTitle,
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -114,7 +113,10 @@ fun LessonsScreen(onBack: () -> Unit, viewModel: LessonsViewModel = hiltViewMode
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                ),
             )
         },
     ) { padding ->
@@ -133,10 +135,7 @@ fun LessonsScreen(onBack: () -> Unit, viewModel: LessonsViewModel = hiltViewMode
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.onCategorySelected(category)
                 },
-                onQuizAnswered = { answer ->
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    viewModel.onQuizAnswered(answer)
-                },
+                onQuizAnswered = viewModel::onQuizAnswered,
                 onNextQuizQuestion = viewModel::onNextQuizQuestion,
             )
         }
@@ -192,12 +191,12 @@ private fun LessonsContent(
                     label = {
                         Text(
                             category ?: stringResource(R.string.lessons_category_all),
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         )
                     },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     ),
                 )
             }
@@ -209,7 +208,7 @@ private fun LessonsContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -217,10 +216,9 @@ private fun LessonsContent(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         stringResource(R.string.lessons_header, filteredLessons.size),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.2.sp,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
@@ -231,7 +229,7 @@ private fun LessonsContent(
 
             state.currentQuizQuestion?.let { question ->
                 item {
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(8.dp))
                     LessonQuizCard(
                         question = question,
                         userAnswer = state.quizAnswer,
@@ -254,19 +252,18 @@ private fun LessonQuizCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     modifier = Modifier.size(40.dp),
                     shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Quiz, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Default.Quiz, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
                     }
                 }
                 Spacer(Modifier.width(12.dp))
@@ -274,7 +271,7 @@ private fun LessonQuizCard(
                     Text(
                         stringResource(R.string.lessons_quiz_title),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                     )
                     Text(
                         stringResource(R.string.lessons_quiz_subtitle),
@@ -297,11 +294,10 @@ private fun LessonExpandableCard(lesson: Lesson) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable { expanded = !expanded },
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(18.dp)) {
+        Column(Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -309,14 +305,14 @@ private fun LessonExpandableCard(lesson: Lesson) {
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Text(
                         text = lesson.category,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
                 Icon(
@@ -331,7 +327,7 @@ private fun LessonExpandableCard(lesson: Lesson) {
             Text(
                 text = lesson.title,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
@@ -348,7 +344,7 @@ private fun LessonExpandableCard(lesson: Lesson) {
                 enter = fadeIn(tween(200)) + expandVertically(),
                 exit = fadeOut(tween(200)) + shrinkVertically(),
             ) {
-                Column(Modifier.padding(top = 16.dp)) {
+                Column(Modifier.padding(top = 14.dp)) {
                     HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
                     Spacer(Modifier.height(12.dp))
 
@@ -359,11 +355,10 @@ private fun LessonExpandableCard(lesson: Lesson) {
                         lineHeight = 22.sp,
                     )
 
-                    Spacer(Modifier.height(16.dp))
-
                     if (lesson.keyTips.isNotEmpty()) {
+                        Spacer(Modifier.height(14.dp))
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                             shape = RoundedCornerShape(14.dp),
                         ) {
                             Column(Modifier.padding(14.dp)) {
@@ -371,22 +366,30 @@ private fun LessonExpandableCard(lesson: Lesson) {
                                     Icon(
                                         Icons.Default.TipsAndUpdates,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         stringResource(R.string.lessons_tips_header),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        fontWeight = FontWeight.SemiBold,
                                     )
                                 }
                                 Spacer(Modifier.height(8.dp))
                                 lesson.keyTips.forEach { tip ->
                                     Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.Top) {
-                                        Text("• ", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                                        Text(tip, style = MaterialTheme.typography.bodySmall)
+                                        Text(
+                                            "• ",
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        )
+                                        Text(
+                                            tip,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        )
                                     }
                                 }
                             }
@@ -416,51 +419,26 @@ private fun LessonQuizItem(
         Spacer(Modifier.height(16.dp))
 
         if (userAnswer == null) {
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-                Button(
-                    onClick = { onAnswer(true) },
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.feedback.success),
-                ) {
-                    Text(stringResource(R.string.quiz_true), fontWeight = FontWeight.Bold)
-                }
-
-                Button(
-                    onClick = { onAnswer(false) },
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.feedback.danger),
-                ) {
-                    Text(stringResource(R.string.quiz_false), fontWeight = FontWeight.Bold)
-                }
-            }
+            AnswerButtons(onAnswer = onAnswer)
         } else {
             val isCorrect = userAnswer == question.isTrue
+            val feedback = MaterialTheme.feedback
+            val containerColor = if (isCorrect) feedback.success else feedback.danger
+            val contentColor = if (isCorrect) feedback.onSuccess else feedback.onDanger
             Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = if (isCorrect) {
-                        MaterialTheme.feedback.successContent.copy(
-                            alpha = 0.2f,
-                        )
-                    } else {
-                        MaterialTheme.feedback.dangerContent.copy(alpha = 0.2f)
-                    },
-                ),
-                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
+                shape = RoundedCornerShape(14.dp),
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = if (isCorrect) Icons.Default.CheckCircle else Icons.Default.Cancel,
                             contentDescription = null,
-                            tint = if (isCorrect) MaterialTheme.feedback.successContent else MaterialTheme.feedback.dangerContent,
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
                             text = if (isCorrect) stringResource(R.string.quiz_correct) else stringResource(R.string.quiz_incorrect),
                             fontWeight = FontWeight.Bold,
-                            color = if (isCorrect) MaterialTheme.feedback.successContent else MaterialTheme.feedback.dangerContent,
                         )
                     }
                     Spacer(Modifier.height(8.dp))
@@ -468,10 +446,11 @@ private fun LessonQuizItem(
                     Spacer(Modifier.height(12.dp))
                     OutlinedButton(
                         onClick = onNext,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         shape = RoundedCornerShape(12.dp),
+                        colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
                     ) {
-                        Text(stringResource(R.string.lessons_next_question), fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.lessons_next_question), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dur1al.appestudio.R
 import com.dur1al.appestudio.ui.components.AnswerReviewSheet
 import com.dur1al.appestudio.ui.theme.feedback
@@ -122,25 +121,7 @@ fun StatChip(
             Spacer(Modifier.width(4.dp))
             Text(label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Bold)
         }
-        Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
-    }
-}
-
-@Composable
-fun SurvivalButton(
-    text: String,
-    color: Color,
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    Button(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = 56.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color),
-        shape = RoundedCornerShape(16.dp),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
-    ) {
-        Text(text, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = Color.White)
+        Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -232,7 +213,7 @@ fun GameOverScreen(state: SurvivalUiState, onBack: () -> Unit, onRetry: () -> Un
 
             Spacer(Modifier.height(24.dp))
 
-            Text(stringResource(R.string.survival_game_over), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black)
+            Text(stringResource(R.string.survival_game_over), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
 
             Spacer(Modifier.height(32.dp))
 
@@ -303,7 +284,7 @@ fun ResultStatCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(
             Modifier.padding(20.dp).fillMaxWidth(),
@@ -313,9 +294,9 @@ fun ResultStatCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = color)
                 Spacer(Modifier.width(12.dp))
-                Text(label, fontWeight = FontWeight.Bold)
+                Text(label, fontWeight = FontWeight.SemiBold)
             }
-            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = color)
+            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = color)
         }
     }
 }

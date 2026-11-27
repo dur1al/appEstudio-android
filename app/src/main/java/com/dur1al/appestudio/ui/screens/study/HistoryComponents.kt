@@ -4,13 +4,10 @@
  */
 package com.dur1al.appestudio.ui.screens.study
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -18,7 +15,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -27,7 +23,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dur1al.appestudio.R
 import com.dur1al.appestudio.domain.model.Attempt
 import com.dur1al.appestudio.domain.model.ExamRules
@@ -46,31 +41,34 @@ internal fun PerformanceHeader(
     avgScore: Float,
     hasAttempts: Boolean,
     badges: List<Badge>,
-    accentColor: Color,
     passRatio: Float,
 ) {
+    val feedback = MaterialTheme.feedback
+    val scoreColor = when {
+        !hasAttempts -> MaterialTheme.colorScheme.onSurfaceVariant
+        avgScore >= passRatio * 100 -> feedback.successContent
+        else -> feedback.dangerContent
+    }
     Card(
-        modifier = Modifier.padding(16.dp).fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.3f)),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier.size(60.dp).background(accentColor, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        if (hasAttempts) "${avgScore.toInt()}%" else "—",
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        fontWeight = FontWeight.Black,
-                        fontSize = 18.sp,
-                    )
-                }
+                Text(
+                    text = if (hasAttempts) "${avgScore.toInt()}%" else "—",
+                    style = MaterialTheme.typography.displaySmall,
+                    color = scoreColor,
+                    fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.width(16.dp))
                 Column {
-                    Text(stringResource(R.string.history_avg_score), style = MaterialTheme.typography.labelLarge, color = accentColor)
+                    Text(
+                        text = stringResource(R.string.history_avg_score),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Text(
                         text = when {
                             !hasAttempts -> stringResource(R.string.history_avg_none)
@@ -78,25 +76,24 @@ internal fun PerformanceHeader(
                             else -> stringResource(R.string.history_avg_bad)
                         },
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
 
             if (badges.isNotEmpty()) {
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(14.dp))
                 HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    stringResource(R.string.history_badges_title),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = accentColor,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp,
+                    text = stringResource(R.string.history_badges_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 Spacer(Modifier.height(8.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(badges, key = { it.type }) { badge -> BadgeChip(badge = badge, accentColor = accentColor) }
+                    items(badges, key = { it.type }) { badge -> BadgeChip(badge = badge) }
                 }
             }
         }
@@ -104,7 +101,7 @@ internal fun PerformanceHeader(
 }
 
 @Composable
-internal fun BadgeChip(badge: Badge, accentColor: Color) {
+internal fun BadgeChip(badge: Badge) {
     val (titleRes, descRes) = when (badge.type) {
         BadgeType.FIRST_STEP -> R.string.badge_first_step to R.string.badge_first_step_desc
         BadgeType.PASSED -> R.string.badge_passed to R.string.badge_passed_desc
@@ -114,26 +111,34 @@ internal fun BadgeChip(badge: Badge, accentColor: Color) {
     val title = stringResource(titleRes)
     val description = stringResource(descRes)
     val stateLabel = stringResource(if (badge.isUnlocked) R.string.badge_unlocked else R.string.badge_locked)
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+    val containerColor = if (badge.isUnlocked) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val contentColor = if (badge.isUnlocked) {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
     Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = if (badge.isUnlocked) accentColor.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-        border = BorderStroke(1.dp, if (badge.isUnlocked) accentColor else muted.copy(alpha = 0.3f)),
+        shape = RoundedCornerShape(10.dp),
+        color = containerColor,
         modifier = Modifier.clearAndSetSemantics { contentDescription = "$title, $stateLabel. $description" },
     ) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = if (badge.isUnlocked) Icons.Default.EmojiEvents else Icons.Default.Lock,
                 contentDescription = null,
-                tint = if (badge.isUnlocked) accentColor else muted,
+                tint = contentColor,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(6.dp))
             Text(
-                title,
+                text = title,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (badge.isUnlocked) MaterialTheme.colorScheme.onSurface else muted,
+                fontWeight = FontWeight.SemiBold,
+                color = contentColor,
             )
         }
     }
@@ -154,15 +159,17 @@ internal fun ModuleProgressList(state: HistoryUiState, onPracticeModule: (String
         }
         item(key = "hint") {
             Text(
-                stringResource(R.string.history_areas_hint),
+                text = stringResource(R.string.history_areas_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         items(state.moduleProgress, key = { it.module.code }) { progress ->
-            ModuleProgressRow(progress, passRatio = state.program?.exam?.passRatio ?: ExamRules.DEFAULT_PASS_RATIO, onClick = {
-                onPracticeModule(progress.module.code)
-            })
+            ModuleProgressRow(
+                progress = progress,
+                passRatio = state.program?.exam?.passRatio ?: ExamRules.DEFAULT_PASS_RATIO,
+                onClick = { onPracticeModule(progress.module.code) },
+            )
         }
     }
 }
@@ -171,20 +178,19 @@ internal fun ModuleProgressList(state: HistoryUiState, onPracticeModule: (String
 internal fun WeakestModuleCard(progress: ModuleProgress, onPractice: () -> Unit) {
     val feedback = MaterialTheme.feedback
     Card(
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = feedback.warning.copy(alpha = 0.14f)),
-        border = BorderStroke(1.dp, feedback.warningContent.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(
-                stringResource(R.string.history_weakest_title),
+                text = stringResource(R.string.history_weakest_title),
                 style = MaterialTheme.typography.labelLarge,
                 color = feedback.warningContent,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                stringResource(
+                text = stringResource(
                     R.string.history_weakest_msg,
                     progress.module.title,
                     ((progress.accuracy ?: 0f) * 100).toInt(),
@@ -192,10 +198,14 @@ internal fun WeakestModuleCard(progress: ModuleProgress, onPractice: () -> Unit)
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onPractice, shape = RoundedCornerShape(12.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = onPractice,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Icon(Icons.Default.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.history_practice_area), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.history_practice_area), fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -206,7 +216,7 @@ internal fun ModuleProgressRow(progress: ModuleProgress, passRatio: Float, onCli
     val feedback = MaterialTheme.feedback
     val accuracy = progress.accuracy
     val color = when {
-        accuracy == null -> MaterialTheme.colorScheme.outline
+        accuracy == null -> MaterialTheme.colorScheme.onSurfaceVariant
         accuracy >= 0.8f -> feedback.successContent
         accuracy >= passRatio -> MaterialTheme.colorScheme.primary
         else -> feedback.dangerContent
@@ -214,14 +224,14 @@ internal fun ModuleProgressRow(progress: ModuleProgress, passRatio: Float, onCli
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(progress.module.title, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text(progress.module.title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 Text(
                     if (accuracy == null) stringResource(R.string.history_area_not_started) else "${(accuracy * 100).toInt()}%",
-                    fontWeight = FontWeight.Black,
+                    fontWeight = FontWeight.Bold,
                     color = color,
                 )
             }
@@ -230,7 +240,7 @@ internal fun ModuleProgressRow(progress: ModuleProgress, passRatio: Float, onCli
                 progress = { accuracy ?: 0f },
                 modifier = Modifier.fillMaxWidth().height(8.dp),
                 color = color,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 drawStopIndicator = {},
             )
             Spacer(Modifier.height(6.dp))
@@ -251,7 +261,7 @@ internal fun AttemptsList(attempts: List<Attempt>, passRatio: Float) {
     }
     val feedback = MaterialTheme.feedback
     val dateFormat = remember { SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.forLanguageTag("es-CL")) }
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(attempts, key = { it.id }) { attempt ->
             val percentage = ExamRules.percentage(attempt.score, attempt.totalQuestions)
             val passed = ExamRules.isPassing(attempt.score, attempt.totalQuestions, passRatio)
@@ -259,14 +269,13 @@ internal fun AttemptsList(attempts: List<Attempt>, passRatio: Float) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                border = BorderStroke(1.dp, color.copy(alpha = 0.4f)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (passed) Icons.Default.CheckCircle else Icons.Default.Cancel, contentDescription = null, tint = color)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(attempt.label, fontWeight = FontWeight.Bold)
+                        Text(attempt.label, fontWeight = FontWeight.SemiBold)
                         Text(
                             dateFormat.format(Date(attempt.date)),
                             style = MaterialTheme.typography.labelSmall,
@@ -274,8 +283,8 @@ internal fun AttemptsList(attempts: List<Attempt>, passRatio: Float) {
                         )
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("${attempt.score}/${attempt.totalQuestions}", fontWeight = FontWeight.Black, color = color)
-                        Text("$percentage%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        Text("${attempt.score}/${attempt.totalQuestions}", fontWeight = FontWeight.Bold, color = color)
+                        Text("$percentage%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -284,51 +293,41 @@ internal fun AttemptsList(attempts: List<Attempt>, passRatio: Float) {
 }
 
 @Composable
-internal fun TopErrorsList(
-    pendingCount: Int,
-    questions: List<Question>,
-    accentColor: Color,
-    onStartReview: () -> Unit,
-) {
+internal fun TopErrorsList(pendingCount: Int, questions: List<Question>, onStartReview: () -> Unit) {
     val feedback = MaterialTheme.feedback
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item(key = "review_card") {
             if (pendingCount > 0) {
-                ReviewMistakesCard(
-                    pendingCount = pendingCount,
-                    accentColor = accentColor,
-                    onStartReview = onStartReview,
-                )
+                ReviewMistakesCard(pendingCount = pendingCount, onStartReview = onStartReview)
             } else {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = feedback.success.copy(alpha = 0.12f)),
-                    border = BorderStroke(1.dp, feedback.successContent.copy(alpha = 0.4f)),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
-                        modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                        modifier = Modifier.padding(16.dp).fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Surface(
-                            modifier = Modifier.size(48.dp),
-                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.size(44.dp),
+                            shape = RoundedCornerShape(12.dp),
                             color = feedback.success,
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = feedback.onSuccess)
                             }
                         }
-                        Spacer(modifier = Modifier.width(16.dp))
+                        Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                stringResource(R.string.review_empty_title),
+                                text = stringResource(R.string.review_empty_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                stringResource(R.string.review_empty_msg),
+                                text = stringResource(R.string.review_empty_msg),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -340,19 +339,19 @@ internal fun TopErrorsList(
 
         if (questions.isNotEmpty()) {
             item(key = "failed_header") {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    stringResource(R.string.history_most_failed_header),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = accentColor,
-                    fontWeight = FontWeight.Bold,
+                    text = stringResource(R.string.history_most_failed_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
             items(questions, key = { it.id }) { question ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, feedback.dangerContent.copy(alpha = 0.3f)),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                 ) {
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -367,6 +366,7 @@ internal fun TopErrorsList(
                                 pluralStringResource(R.plurals.history_failed_times, question.timesFailed, question.timesFailed),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = feedback.dangerContent,
+                                fontWeight = FontWeight.SemiBold,
                             )
                         }
                         Spacer(Modifier.height(8.dp))
@@ -378,7 +378,7 @@ internal fun TopErrorsList(
                                 stringResource(if (question.isTrue) R.string.answer_true_short else R.string.answer_false_short),
                             ),
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
@@ -398,42 +398,41 @@ internal fun TopErrorsList(
 }
 
 @Composable
-internal fun ReviewMistakesCard(pendingCount: Int, accentColor: Color, onStartReview: () -> Unit) {
+internal fun ReviewMistakesCard(pendingCount: Int, onStartReview: () -> Unit) {
     Card(
         onClick = onStartReview,
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.feedback.warning.copy(alpha = 0.14f)),
-        border = BorderStroke(1.dp, MaterialTheme.feedback.warningContent.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(
-            modifier = Modifier.padding(20.dp).fillMaxWidth(),
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                modifier = Modifier.size(48.dp),
-                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.size(44.dp),
+                shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.feedback.warning,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Replay, contentDescription = null, tint = MaterialTheme.feedback.onWarning)
                 }
             }
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    stringResource(R.string.home_review_title),
+                    text = stringResource(R.string.home_review_title),
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    pluralStringResource(R.plurals.home_review_subtitle, pendingCount, pendingCount),
+                    text = pluralStringResource(R.plurals.home_review_subtitle, pendingCount, pendingCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = accentColor)
+            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

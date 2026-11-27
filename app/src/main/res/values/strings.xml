@@ -6,7 +6,6 @@
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Marca -->
-    <string name="developer_tag">por %1$s</string>
     <string name="brand_signature">Hecho por %1$s</string>
     <string name="brand_signature_link">Abrir el sitio de %1$s</string>
     <string name="disclaimer_content">Las preguntas son de quien armó este paquete. Contrasta lo importante con la fuente oficial.</string>
@@ -16,20 +15,17 @@
     <string name="tab_home">Inicio</string>
     <string name="tab_study">Estudiar</string>
     <string name="tab_history">Progreso</string>
-    <string name="section_practice">Practicar</string>
-    <string name="section_study">Estudiar</string>
-    <string name="section_history">Progreso</string>
 
     <!-- Inicio -->
-    <string name="home_study_subtitle">Áreas, tarjetas y glosario</string>
-    <string name="home_history_subtitle">Notas y áreas débiles</string>
-    <string name="home_best_streak">Mejor racha</string>
-    <string name="home_pass_mark">Para aprobar</string>
-    <string name="home_areas">Áreas</string>
-    <string name="home_daily_badge">DIEZ MINUTOS AL DÍA</string>
-    <string name="home_daily_title" tools:ignore="PluralsCandidate">Práctica rápida de %1$d preguntas</string>
-    <string name="home_daily_hint">Repasar seguido rinde más que estudiar todo de una vez</string>
-    <string name="home_daily_last_attempt" tools:ignore="PluralsCandidate">Último intento: %1$d de %2$d correctas</string>
+    <plurals name="home_program_areas">
+        <item quantity="one">%1$d área</item>
+        <item quantity="other">%1$d áreas</item>
+    </plurals>
+    <string name="home_program_meta">%1$s · aprueba con %2$d%%</string>
+    <string name="home_best_streak_short">Mejor racha: %1$d</string>
+    <string name="home_start_exam">Rendir simulacro</string>
+    <string name="home_practice_quick">Práctica rápida</string>
+    <string name="home_last_attempt" tools:ignore="PluralsCandidate">Último intento: %1$d de %2$d correctas</string>
     <string name="home_review_title">Repasar mis errores</string>
     <plurals name="home_review_subtitle">
         <item quantity="one">%1$d pregunta que sueles fallar</item>
@@ -43,20 +39,20 @@
 
     <!-- Contenido -->
     <string name="content_missing_title">Esta compilación no trae preguntas</string>
-    <string name="content_missing_message">Copia content/sample a content/local, escribe tu programa y vuelve a compilar. La guía está en content/README.md.</string>
+    <string name="content_missing_message">Copia content/sample a content/local, escribe tu programa y vuelve a compilar. La guía está en README.md.</string>
     <string name="content_partial_hint" tools:ignore="PluralsCandidate">Banco parcial: %1$d de %2$d preguntas para un examen completo.</string>
 
     <!-- Estudiar -->
-    <string name="study_header">ESTUDIAR</string>
-    <string name="study_section_modes">CÓMO QUIERES ESTUDIAR</string>
-    <string name="study_section_areas">PRACTICAR UN ÁREA</string>
-    <string name="study_section_materials">MATERIAL DE APOYO</string>
+    <string name="study_header">Estudiar</string>
+    <string name="study_section_modes">Modos de estudio</string>
+    <string name="study_section_areas">Practicar un área</string>
+    <string name="study_section_materials">Material de apoyo</string>
     <string name="study_exam_title">Simulacro de examen</string>
     <string name="exam_card_subtitle" tools:ignore="PluralsCandidate">%1$d preguntas · %2$d min · aprueba con %3$d%%</string>
     <string name="study_survival_title">Supervivencia</string>
-    <string name="study_survival_desc">Tres vidas y 30 segundos por pregunta. ¿Hasta dónde llegas?</string>
+    <string name="study_survival_desc">Tres vidas y 30 segundos por pregunta.</string>
     <string name="study_flashcards_title">Tarjetas</string>
-    <string name="study_flashcards_desc">Lee, piensa la respuesta y voltea. Tú decides si la sabías.</string>
+    <string name="study_flashcards_desc">Lee, piensa la respuesta y voltea para autoevaluarte.</string>
     <string name="study_practice_area">Practicar %1$s</string>
     <string name="study_report_issue">Reportar un error o proponer una mejora</string>
 
@@ -64,29 +60,29 @@
     <string name="quiz_title">Práctica libre</string>
     <string name="quiz_title_review">Repaso de errores</string>
     <string name="quiz_title_module">Práctica por área</string>
-    <string name="quiz_true">VERDADERO</string>
-    <string name="quiz_false">FALSO</string>
-    <string name="quiz_correct">¡CORRECTO!</string>
-    <string name="quiz_incorrect">INCORRECTO</string>
-    <string name="quiz_continue">CONTINUAR</string>
+    <string name="quiz_true">Verdadero</string>
+    <string name="quiz_false">Falso</string>
+    <string name="quiz_correct">Correcto</string>
+    <string name="quiz_incorrect">Incorrecto</string>
+    <string name="quiz_continue">Continuar</string>
     <string name="quiz_abandon_title">¿Salir de la práctica?</string>
     <string name="quiz_abandon_msg">Si sales ahora, este intento no queda en tu historial.</string>
-    <string name="quiz_exit">SALIR</string>
-    <string name="quiz_passed">¡PRÁCTICA APROBADA!</string>
-    <string name="quiz_failed">PRÁCTICA REPROBADA</string>
-    <string name="quiz_retry">REINTENTAR</string>
-    <string name="quiz_review">REVISAR RESPUESTAS</string>
-    <string name="quiz_back_menu">VOLVER AL INICIO</string>
+    <string name="quiz_exit">Salir</string>
+    <string name="quiz_passed">Práctica aprobada</string>
+    <string name="quiz_failed">Práctica reprobada</string>
+    <string name="quiz_retry">Reintentar</string>
+    <string name="quiz_review">Revisar respuestas</string>
+    <string name="quiz_back_menu">Volver al inicio</string>
     <plurals name="quiz_score_so_far">
         <item quantity="one">%1$d acierto</item>
         <item quantity="other">%1$d aciertos</item>
     </plurals>
     <string name="quiz_correct_answer_was">Respuesta correcta: %1$s</string>
-    <string name="quiz_see_result">VER RESULTADO</string>
-    <string name="quiz_retry_review">REPASAR DE NUEVO</string>
+    <string name="quiz_see_result">Ver resultado</string>
+    <string name="quiz_retry_review">Repasar de nuevo</string>
     <string name="quiz_empty_title">No hay preguntas para esta práctica</string>
     <string name="quiz_empty_msg">Esta área todavía no tiene preguntas en el paquete instalado.</string>
-    <string name="review_empty_title">¡Sin errores pendientes!</string>
+    <string name="review_empty_title">Sin errores pendientes</string>
     <string name="review_empty_msg">Aquí llegan las preguntas que fallas más de lo que aciertas. Haz una práctica o un simulacro y vuelve.</string>
 
     <!-- Resultado y revisión -->
@@ -100,14 +96,14 @@
         <item quantity="other">Te faltaron %1$d respuestas correctas para el mínimo de %2$d (%3$d%%)</item>
     </plurals>
     <string name="result_pass_exact">Aprobado justo en el mínimo (%1$d%%)</string>
-    <string name="result_by_area_title">RESULTADO POR ÁREA</string>
+    <string name="result_by_area_title">Resultado por área</string>
     <string name="result_area_line">%1$d de %2$d · %3$d%%</string>
     <string name="result_practice_area">Practicar</string>
     <plurals name="result_unanswered">
         <item quantity="one">%1$d pregunta quedó sin responder</item>
         <item quantity="other">%1$d preguntas quedaron sin responder</item>
     </plurals>
-    <string name="review_done_title">¡REPASO COMPLETADO!</string>
+    <string name="review_done_title">Repaso completado</string>
     <string name="review_title">Revisión de respuestas</string>
     <string name="review_filter_all">Todas (%1$d)</string>
     <string name="review_filter_mistakes">Errores (%1$d)</string>
@@ -122,19 +118,19 @@
         <item quantity="other">%1$d preguntas</item>
     </plurals>
     <string name="exam_duration_minutes">%1$d min</string>
-    <string name="exam_passed">¡SIMULACRO APROBADO!</string>
-    <string name="exam_failed">SIMULACRO REPROBADO</string>
-    <string name="exam_new_attempt">NUEVO SIMULACRO</string>
+    <string name="exam_passed">Simulacro aprobado</string>
+    <string name="exam_failed">Simulacro reprobado</string>
+    <string name="exam_new_attempt">Nuevo simulacro</string>
     <string name="exam_no_questions">Este programa todavía no tiene preguntas para un simulacro.</string>
     <string name="exam_abandon_title">¿Salir del simulacro?</string>
     <string name="exam_abandon_msg">No se guardará ni contará en tu historial.</string>
     <string name="exam_submit_title">¿Entregar el simulacro?</string>
     <string name="exam_submit_msg" tools:ignore="PluralsCandidate">Se corrige tal como está: %1$d de %2$d respondidas.</string>
-    <string name="exam_submit_confirm">ENTREGAR</string>
-    <string name="exam_submit_continue">SEGUIR RESPONDIENDO</string>
+    <string name="exam_submit_confirm">Entregar</string>
+    <string name="exam_submit_continue">Seguir respondiendo</string>
     <string name="exam_prev_button">Anterior</string>
     <string name="exam_next_button">Siguiente</string>
-    <string name="exam_finish_button">ENTREGAR</string>
+    <string name="exam_finish_button">Entregar</string>
     <plurals name="exam_answered_count">
         <item quantity="one">%1$d respondida</item>
         <item quantity="other">%1$d respondidas</item>
@@ -142,7 +138,7 @@
     <string name="exam_question_progress">Pregunta %1$d de %2$d</string>
     <string name="exam_flag">Marcar como dudosa</string>
     <string name="exam_unflag">Quitar marca de dudosa</string>
-    <string name="exam_flagged_badge">DUDOSA</string>
+    <string name="exam_flagged_badge">Dudosa</string>
     <string name="exam_open_map">Ver mapa de preguntas</string>
     <string name="exam_map_title">Mapa del simulacro</string>
     <string name="exam_legend_answered">Respondida</string>
@@ -150,7 +146,7 @@
     <string name="exam_legend_pending">Pendiente</string>
     <string name="exam_state_current">pregunta actual</string>
     <string name="exam_review_and_submit">Entregar</string>
-    <string name="exam_go_to_pending">IR A PENDIENTE</string>
+    <string name="exam_go_to_pending">Ir a pendiente</string>
     <string name="exam_low_time_warning">Quedan 5 minutos. Revisa las dudosas.</string>
     <plurals name="exam_submit_unanswered">
         <item quantity="one">%1$d pregunta sin responder contará como incorrecta.</item>
@@ -162,26 +158,26 @@
     </plurals>
 
     <!-- Supervivencia -->
-    <string name="survival_streak">RACHA</string>
-    <string name="survival_time">TIEMPO</string>
-    <string name="survival_game_over">FIN DE LA PARTIDA</string>
-    <string name="survival_current_streak">ESTA PARTIDA</string>
-    <string name="survival_best_streak">MEJOR RACHA</string>
-    <string name="survival_review_errors">REVISAR ERRORES</string>
-    <string name="survival_well_done">¡Muy bien!</string>
+    <string name="survival_streak">Racha</string>
+    <string name="survival_time">Tiempo</string>
+    <string name="survival_game_over">Fin de la partida</string>
+    <string name="survival_current_streak">Esta partida</string>
+    <string name="survival_best_streak">Mejor racha</string>
+    <string name="survival_review_errors">Revisar errores</string>
+    <string name="survival_well_done">Correcto</string>
     <string name="survival_timeout">Se acabó el tiempo</string>
     <string name="survival_review_title">Revisión de la partida</string>
 
     <!-- Tarjetas -->
     <string name="flashcards_title">Tarjetas (%1$d)</string>
     <string name="flashcards_empty">Este programa todavía no tiene preguntas.</string>
-    <string name="flashcards_progress">TARJETA %1$d DE %2$d</string>
-    <string name="flashcards_question">AFIRMACIÓN</string>
-    <string name="flashcards_answer">RESPUESTA</string>
+    <string name="flashcards_progress">Tarjeta %1$d de %2$d</string>
+    <string name="flashcards_question">Afirmación</string>
+    <string name="flashcards_answer">Respuesta</string>
     <string name="flashcards_tap_to_flip">Toca para voltear</string>
     <string name="flashcards_finish">Terminar</string>
-    <string name="flashcards_knew">LA SABÍA</string>
-    <string name="flashcards_didnt_know">NO LA SABÍA</string>
+    <string name="flashcards_knew">La sabía</string>
+    <string name="flashcards_didnt_know">No la sabía</string>
     <string name="a11y_flashcard_front">Afirmación: %1$s. Toca para ver la respuesta.</string>
     <string name="a11y_flashcard_back">Respuesta: %1$s. Toca para volver a la afirmación.</string>
 
@@ -202,8 +198,8 @@
     <string name="lessons_title">Lecciones</string>
     <string name="lessons_search_placeholder">Buscar en las lecciones…</string>
     <string name="lessons_category_all">Todas</string>
-    <string name="lessons_header">LECCIONES (%1$d)</string>
-    <string name="lessons_tips_header">PARA RECORDAR</string>
+    <string name="lessons_header">Lecciones (%1$d)</string>
+    <string name="lessons_tips_header">Para recordar</string>
     <string name="lessons_quiz_title">Autoevaluación</string>
     <string name="lessons_quiz_subtitle">Comprueba lo que acabas de leer. No cuenta para tu historial.</string>
     <string name="lessons_next_question">Siguiente pregunta</string>
@@ -216,9 +212,9 @@
 
     <!-- Progreso -->
     <string name="history_title">Progreso</string>
-    <string name="history_tab_areas">ÁREAS</string>
-    <string name="history_tab_attempts">INTENTOS</string>
-    <string name="history_tab_errors">ERRORES</string>
+    <string name="history_tab_areas">Áreas</string>
+    <string name="history_tab_attempts">Intentos</string>
+    <string name="history_tab_errors">Errores</string>
     <string name="history_avg_score">Nota promedio</string>
     <string name="history_avg_good">Vas sobre la nota de aprobación</string>
     <string name="history_avg_bad">Todavía bajo la nota de aprobación</string>
@@ -229,14 +225,14 @@
         <item quantity="one">Fallada %1$d vez</item>
         <item quantity="other">Fallada %1$d veces</item>
     </plurals>
-    <string name="history_badges_title">LOGROS</string>
+    <string name="history_badges_title">Logros</string>
     <string name="history_areas_hint">Porcentaje de acierto por área. Toca un área para practicarla.</string>
     <string name="history_area_not_started">Sin práctica</string>
     <string name="history_area_coverage" tools:ignore="PluralsCandidate">%1$d de %2$d preguntas vistas</string>
-    <string name="history_weakest_title">TU ÁREA MÁS DÉBIL</string>
+    <string name="history_weakest_title">Área más débil</string>
     <string name="history_weakest_msg">%1$s: %2$d%% de acierto. Practicarla es lo que más sube tu nota.</string>
-    <string name="history_practice_area">PRACTICAR ESTA ÁREA</string>
-    <string name="history_most_failed_header">PREGUNTAS CON MÁS FALLOS</string>
+    <string name="history_practice_area">Practicar esta área</string>
+    <string name="history_most_failed_header">Preguntas con más fallos</string>
     <string name="badge_first_step">Primer paso</string>
     <string name="badge_first_step_desc">Termina tu primera práctica</string>
     <string name="badge_passed">Aprobado</string>
@@ -250,52 +246,51 @@
 
     <!-- Valoración en Google Play (solo con brand.playStoreListed=true) -->
     <string name="review_dialog_title">¿Te está sirviendo?</string>
-    <string name="review_dialog_free_badge" formatted="false">GRATIS, SIN PUBLICIDAD Y SIN CONEXIÓN</string>
+    <string name="review_dialog_free_badge" formatted="false">Gratis, sin publicidad y sin conexión</string>
     <string name="review_dialog_msg">Si la app te ayudó a prepararte, una valoración en Google Play ayuda a que otras personas la encuentren.</string>
-    <string name="review_dialog_confirm">VALORAR</string>
-    <string name="review_dialog_later">MÁS ADELANTE</string>
+    <string name="review_dialog_confirm">Valorar</string>
+    <string name="review_dialog_later">Más adelante</string>
 
     <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
-    <string name="settings_section_appearance">APARIENCIA</string>
+    <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_system">Sistema</string>
-    <string name="settings_section_experience">EXPERIENCIA</string>
+    <string name="settings_section_experience">Experiencia</string>
     <string name="settings_animations_title">Animaciones</string>
-    <string name="settings_animations_subtitle">Transiciones y pequeños movimientos de la interfaz</string>
+    <string name="settings_animations_subtitle">Transiciones y movimientos de la interfaz</string>
     <string name="settings_haptics_title">Vibración</string>
     <string name="settings_haptics_subtitle">Respuesta táctil al contestar</string>
     <string name="settings_celebration_title">Confeti</string>
     <string name="settings_celebration_subtitle">Al aprobar una práctica o un simulacro</string>
-    <string name="settings_section_bank">CONTENIDO INSTALADO</string>
+    <string name="settings_section_bank">Contenido instalado</string>
     <string name="settings_bank_empty">Ningún programa en esta compilación</string>
     <plurals name="settings_bank_count">
         <item quantity="one">%1$d pregunta</item>
         <item quantity="other">%1$d preguntas</item>
     </plurals>
-    <string name="settings_section_support">APOYAR LA APP</string>
+    <string name="settings_section_support">Apoyar la app</string>
     <string name="settings_review_card_title">Valorar en Google Play</string>
     <string name="settings_review_card_subtitle">Ayuda a que otras personas la encuentren</string>
-    <string name="settings_section_data">DATOS Y PROGRESO</string>
+    <string name="settings_section_data">Datos y progreso</string>
     <string name="settings_reset_title">Borrar mi progreso</string>
     <string name="settings_reset_subtitle">Intentos, rachas y preguntas falladas de todos los programas</string>
     <string name="settings_reset_dialog_title">¿Borrar todo tu progreso?</string>
     <string name="settings_reset_dialog_msg">Se eliminan los intentos, las rachas y el registro de preguntas falladas de todos los programas. No se puede deshacer.</string>
-    <string name="settings_reset_confirm">BORRAR</string>
+    <string name="settings_reset_confirm">Borrar</string>
     <string name="settings_reset_done">Progreso borrado</string>
     <string name="settings_reset_failed">No se pudo borrar el progreso</string>
-    <string name="settings_section_info">ACERCA DE</string>
+    <string name="settings_section_info">Acerca de</string>
     <string name="settings_version_title">Versión</string>
     <string name="settings_version_value">%1$s</string>
     <string name="settings_developer_site">Sitio del autor</string>
 
     <!-- Comunes -->
     <string name="action_back">Volver</string>
-    <string name="action_cancel">CANCELAR</string>
-    <string name="action_retry">REINTENTAR</string>
-    <string name="action_start">EMPEZAR</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_retry">Reintentar</string>
     <string name="action_clear_search">Borrar búsqueda</string>
     <string name="answer_true_short">Verdadero</string>
     <string name="answer_false_short">Falso</string>

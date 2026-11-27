@@ -12,7 +12,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 
-/** WCAG 2.1 AA: todo par texto/fondo del tema debe superar 4,5:1 en claro y en oscuro. */
+/** WCAG 2.1 AA: todo par texto/fondo del tema y de feedback debe superar 4,5:1 en claro y oscuro. */
 class ThemeContrastTest {
 
     private fun channel(c: Float): Double = if (c <= 0.03928) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -35,17 +35,39 @@ class ThemeContrastTest {
         "onSurface/surface" to (onSurface to surface),
         "onSurfaceVariant/surface" to (onSurfaceVariant to surface),
         "onSurfaceVariant/surfaceVariant" to (onSurfaceVariant to surfaceVariant),
+        "onSurfaceVariant/surfaceContainerLow" to (onSurfaceVariant to surfaceContainerLow),
         "primary/background" to (primary to background),
     )
 
-    private fun assertAa(name: String, scheme: ColorScheme) {
-        val failing = scheme.pairs().mapValues { (_, p) -> contrast(p.first, p.second) }.filterValues { it < 4.5 }
+    private fun FeedbackColors.pairsOn(scheme: ColorScheme) = mapOf(
+        "onSuccess/success" to (onSuccess to success),
+        "onDanger/danger" to (onDanger to danger),
+        "onWarning/warning" to (onWarning to warning),
+        "successContent/background" to (successContent to scheme.background),
+        "dangerContent/background" to (dangerContent to scheme.background),
+        "warningContent/background" to (warningContent to scheme.background),
+        "successContent/surface" to (successContent to scheme.surface),
+        "dangerContent/surface" to (dangerContent to scheme.surface),
+        "warningContent/surface" to (warningContent to scheme.surface),
+        "successContent/surfaceContainerLow" to (successContent to scheme.surfaceContainerLow),
+        "dangerContent/surfaceContainerLow" to (dangerContent to scheme.surfaceContainerLow),
+        "warningContent/surfaceContainerLow" to (warningContent to scheme.surfaceContainerLow),
+    )
+
+    private fun assertAa(name: String, pairs: Map<String, Pair<Color, Color>>) {
+        val failing = pairs.mapValues { (_, p) -> contrast(p.first, p.second) }.filterValues { it < 4.5 }
         assertTrue("$name bajo 4,5:1: ${failing.mapValues { "%.2f".format(it.value) }}", failing.isEmpty())
     }
 
     @Test
-    fun `el tema claro cumple contraste AA`() = assertAa("Claro", LightColors)
+    fun `el tema claro cumple contraste AA`() = assertAa("Claro", LightColors.pairs())
 
     @Test
-    fun `el tema oscuro cumple contraste AA`() = assertAa("Oscuro", DarkColors)
+    fun `el tema oscuro cumple contraste AA`() = assertAa("Oscuro", DarkColors.pairs())
+
+    @Test
+    fun `los colores de feedback claros cumplen contraste AA`() = assertAa("Feedback claro", LightFeedbackColors.pairsOn(LightColors))
+
+    @Test
+    fun `los colores de feedback oscuros cumplen contraste AA`() = assertAa("Feedback oscuro", DarkFeedbackColors.pairsOn(DarkColors))
 }

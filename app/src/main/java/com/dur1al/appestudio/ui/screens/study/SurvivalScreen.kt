@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dur1al.appestudio.R
+import com.dur1al.appestudio.ui.components.AnswerButtons
 import com.dur1al.appestudio.ui.theme.feedback
 import com.dur1al.appestudio.ui.viewmodel.SurvivalViewModel
 
@@ -146,20 +147,7 @@ fun SurvivalScreen(onBack: () -> Unit, viewModel: SurvivalViewModel = hiltViewMo
                             onContinue = { viewModel.nextQuestion() },
                         )
                     } else {
-                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
-                            SurvivalButton(
-                                text = stringResource(R.string.quiz_true),
-                                color = MaterialTheme.feedback.success,
-                                modifier = Modifier.weight(1f),
-                                onClick = { viewModel.submitAnswer(true) },
-                            )
-                            SurvivalButton(
-                                text = stringResource(R.string.quiz_false),
-                                color = MaterialTheme.feedback.danger,
-                                modifier = Modifier.weight(1f),
-                                onClick = { viewModel.submitAnswer(false) },
-                            )
-                        }
+                        AnswerButtons(onAnswer = viewModel::submitAnswer)
                     }
                 }
             }

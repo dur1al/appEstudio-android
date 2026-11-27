@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dur1al.appestudio.R
@@ -37,7 +36,7 @@ import com.dur1al.appestudio.ui.viewmodel.FlashcardViewModel
 @Composable
 fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    // rememberSaveable: se conserva la tarjeta actual al rotar o volver a la app
+    // rememberSaveable conserva la tarjeta actual al rotar o volver a la app
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
     var rotated by rememberSaveable { mutableStateOf(false) }
 
@@ -47,7 +46,6 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
 
     val allQuestions = state.questions
     val isLoading = state.isLoading
-    val activeAccentColor = MaterialTheme.colorScheme.primary
 
     val rotation by animateFloatAsState(
         targetValue = if (rotated) 180f else 0f,
@@ -63,7 +61,8 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                 title = {
                     Text(
                         stringResource(R.string.flashcards_title, allQuestions.size),
-                        fontWeight = FontWeight.Black,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 },
                 navigationIcon = {
@@ -71,12 +70,12 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.action_back),
-                            tint = activeAccentColor,
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    titleContentColor = activeAccentColor,
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
                 ),
             )
         },
@@ -100,13 +99,11 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                // Cabecera e indicador de avance
                 Text(
                     stringResource(R.string.flashcards_progress, currentIndex + 1, allQuestions.size),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -114,7 +111,7 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                 val answerLabel = stringResource(if (currentQuestion.isTrue) R.string.answer_true_short else R.string.answer_false_short)
                 val backDescription = stringResource(R.string.a11y_flashcard_back, answerLabel)
                 val frontDescription = stringResource(R.string.a11y_flashcard_front, currentQuestion.text.trim().trimEnd('.'))
-                // Tarjeta 3D Adaptativa y Responsiva
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -129,11 +126,11 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                         .clickable { rotated = !rotated },
                 ) {
                     if (rotation <= 90f) {
-                        Card(
+                        OutlinedCard(
                             modifier = Modifier.fillMaxSize(),
-                            shape = RoundedCornerShape(28.dp),
-                            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            shape = RoundedCornerShape(20.dp),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                         ) {
                             Column(
                                 modifier = Modifier
@@ -145,15 +142,16 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                             ) {
                                 Text(
                                     stringResource(R.string.flashcards_question),
+                                    style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.Black,
+                                    fontWeight = FontWeight.SemiBold,
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Text(
                                     currentQuestion.text,
                                     style = MaterialTheme.typography.titleLarge,
                                     textAlign = TextAlign.Center,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Spacer(modifier = Modifier.height(20.dp))
@@ -164,14 +162,14 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                                     Icon(
                                         Icons.Default.TouchApp,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp),
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         stringResource(R.string.flashcards_tap_to_flip),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                             }
@@ -181,8 +179,11 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                             modifier = Modifier
                                 .fillMaxSize()
                                 .graphicsLayer { rotationY = 180f },
-                            shape = RoundedCornerShape(28.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+                            shape = RoundedCornerShape(20.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
                         ) {
                             Column(
                                 modifier = Modifier
@@ -194,21 +195,19 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                             ) {
                                 Text(
                                     stringResource(R.string.flashcards_answer),
-                                    color = MaterialTheme.colorScheme.onPrimary.copy(0.8f),
-                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Text(
                                     stringResource(if (currentQuestion.isTrue) R.string.quiz_true else R.string.quiz_false),
                                     style = MaterialTheme.typography.headlineLarge,
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                    fontWeight = FontWeight.Black,
+                                    fontWeight = FontWeight.Bold,
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Text(
                                     currentQuestion.explanation,
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onPrimary,
                                     textAlign = TextAlign.Center,
                                 )
                             }
@@ -234,17 +233,17 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                                 viewModel.recordSelfAssessment(currentQuestion.id, knewIt = false)
                                 goNext()
                             },
-                            modifier = Modifier.weight(1f).height(52.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             shape = RoundedCornerShape(16.dp),
-                        ) { Text(stringResource(R.string.flashcards_didnt_know), fontWeight = FontWeight.Bold) }
+                        ) { Text(stringResource(R.string.flashcards_didnt_know), fontWeight = FontWeight.SemiBold) }
                         Button(
                             onClick = {
                                 viewModel.recordSelfAssessment(currentQuestion.id, knewIt = true)
                                 goNext()
                             },
-                            modifier = Modifier.weight(1f).height(52.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             shape = RoundedCornerShape(16.dp),
-                        ) { Text(stringResource(R.string.flashcards_knew), fontWeight = FontWeight.Bold) }
+                        ) { Text(stringResource(R.string.flashcards_knew), fontWeight = FontWeight.SemiBold) }
                     }
                 } else {
                     Row(
@@ -259,30 +258,28 @@ fun FlashcardScreen(onBack: () -> Unit, count: Int = 50, viewModel: FlashcardVie
                                 }
                             },
                             enabled = currentIndex > 0,
-                            modifier = Modifier.weight(1f).height(52.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             shape = RoundedCornerShape(16.dp),
                         ) {
-                            Text(stringResource(R.string.exam_prev_button), fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.exam_prev_button), fontWeight = FontWeight.SemiBold)
                         }
 
                         Spacer(modifier = Modifier.width(16.dp))
 
                         Button(
                             onClick = goNext,
-                            modifier = Modifier.weight(1f).height(52.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             shape = RoundedCornerShape(16.dp),
                         ) {
                             Text(
                                 stringResource(
-                                    if (currentIndex <
-                                        allQuestions.size - 1
-                                    ) {
+                                    if (currentIndex < allQuestions.size - 1) {
                                         R.string.exam_next_button
                                     } else {
                                         R.string.flashcards_finish
                                     },
                                 ),
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                             )
                         }
                     }
