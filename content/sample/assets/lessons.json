@@ -20,7 +20,7 @@
       "summary": "Las tres zonas de Git y los comandos que mueven los cambios entre ellas.",
       "content": "El directorio de trabajo tiene tus archivos tal como los editas.\nEl área de preparación (staging) guarda lo que entrará en el próximo commit: se llena con git add.\nEl historial guarda los commits: git commit toma lo preparado y lo registra con un hash.\ngit status muestra en qué zona está cada cambio; git diff, las diferencias sin preparar, y git diff --staged, las preparadas.",
       "keyTips": [
-        "Un commit, un cambio: si el mensaje necesita una «y», probablemente son dos.",
+        "Un commit, un cambio: si el mensaje necesita una \"y\", probablemente son dos.",
         "Revisa git diff --staged antes de cada commit."
       ]
     }

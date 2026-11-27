@@ -22,7 +22,7 @@
           "isTrue": { "description": "Respuesta correcta.", "type": "boolean" },
           "text": { "description": "Enunciado que se califica como verdadero o falso.", "type": "string", "minLength": 1 },
           "explanation": {
-            "description": "Por qué es verdadero o falso. Se muestra después de responder; no empieces con «Falso».",
+            "description": "Por qué es verdadero o falso. Se muestra después de responder; no empieces con \"Falso\".",
             "type": "string",
             "minLength": 1
           },

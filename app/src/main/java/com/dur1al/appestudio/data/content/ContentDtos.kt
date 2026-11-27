@@ -7,8 +7,7 @@ package com.dur1al.appestudio.data.content
 import kotlinx.serialization.Serializable
 
 /*
- * Formato del paquete de contenido. Está documentado en docs/CONTENT_FORMAT.md y validado por
- * los JSON Schema de content/schema/. Cualquier cambio aquí debe reflejarse en ambos.
+ * DTOs del paquete JSON (ver README.md y los esquemas en content/schema/).
  * Un campo con valor por defecto es opcional en el JSON.
  */
 
