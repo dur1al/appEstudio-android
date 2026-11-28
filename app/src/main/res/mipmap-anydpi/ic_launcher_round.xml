@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ícono para Android 7 (API 24-25), que no tiene íconos adaptativos. Copia de drawable/ic_brand_d1.xml. Mismas formas que
+    ic_launcher_foreground, ampliadas para llenar el lienzo, sobre un círculo blanco para que se lea
+    también en el tema oscuro.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.6"
+        android:scaleY="1.6">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M54,22.5A31.5,31.5 0 1,1 54,85.5A31.5,31.5 0 1,1 54,22.5Z" />
+        <path
+            android:pathData="M54,24.5A29.5,29.5 0 1,1 54,83.5A29.5,29.5 0 1,1 54,24.5Z"
+            android:strokeWidth="4"
+            android:strokeColor="#00703C" />
+        <path
+            android:pathData="M45.5,50A9.5,9.5 0 1,1 45.5,69A9.5,9.5 0 1,1 45.5,50Z"
+            android:strokeWidth="6.5"
+            android:strokeColor="#0B1A10" />
+        <path
+            android:fillColor="#0B1A10"
+            android:pathData="M52,36h6.5v36h-6.5z" />
+        <path
+            android:fillColor="#00703C"
+            android:pathData="M65.5,40h6.5v32h-6.5zM65.5,40L61,44.5L63.8,47.3L65.5,45.6Z" />
+    </group>
+</vector>

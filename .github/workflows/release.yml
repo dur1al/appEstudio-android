@@ -1,0 +1,138 @@
+name: Release
+
+# Se ejecuta al subir un tag de versión, por ejemplo: git tag -a v1.0.0 -m "Release v1.0.0" && git push origin v1.0.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Compilar y publicar en GitHub Releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Obligatorio: una release pública siempre sale firmada.
+      KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: jetbrains
+          java-version: "21"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Permisos del wrapper
+        run: chmod +x gradlew
+
+      - name: Verificar tag y versión
+        run: ./gradlew :app:verifyReleaseTag "-Prelease.tag=${GITHUB_REF_NAME}" --stacktrace
+
+      - name: Restaurar keystore
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Falta el secret SIGNING_KEYSTORE_BASE64: no se publica un APK sin firmar."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Verificar calidad y compilar release
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: >-
+          ./gradlew
+          spotlessCheck
+          :app:lintDebug
+          :app:testDebugUnitTest
+          :app:assembleRelease
+          :app:verifyNoInternetPermission
+          --stacktrace
+
+      - name: Validar paquete de ejemplo OS-10/CCTV
+        run: >-
+          ./gradlew
+          -Pcontent.dir=content/examples/os10-cctv
+          :app:testDebugUnitTest --tests "*ContentPackTest*"
+          --stacktrace
+
+      - name: Verificar compilación sin contenido
+        run: >-
+          ./gradlew
+          -Pcontent.dir=nonexistent
+          :app:testDebugUnitTest
+          :app:assembleDebug
+          --stacktrace
+
+      - name: Preparar artefacto y verificar firma
+        run: |
+          mkdir -p dist
+          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          if [ -z "$apk" ] || [ ! -f "$apk" ]; then
+            echo "::error::No se encontró el APK de release generado."
+            exit 1
+          fi
+          target="dist/app-estudio-${GITHUB_REF_NAME}.apk"
+          cp "$apk" "$target"
+
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -z "$apksigner" ]; then
+            echo "::error::No se encontró apksigner en ANDROID_HOME."
+            exit 1
+          fi
+          verify_out=$("$apksigner" verify --print-certs "$target")
+          echo "$verify_out"
+          cert_sha256=$(echo "$verify_out" | grep -m1 "certificate SHA-256 digest:" | awk '{print $NF}')
+          if [ -z "$cert_sha256" ]; then
+            echo "::error::No se pudo extraer la huella SHA-256 del certificado."
+            exit 1
+          fi
+
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          apk_sha256=$(awk '{print $1}' dist/SHA256SUMS.txt)
+
+          is_prerelease="false"
+          case "${GITHUB_REF_NAME}" in
+            *-*) is_prerelease="true" ;;
+          esac
+
+          {
+            echo "CERT_SHA256=$cert_sha256"
+            echo "APK_SHA256=$apk_sha256"
+            echo "IS_PRERELEASE=$is_prerelease"
+          } >> "$GITHUB_ENV"
+
+      - name: Publicar en GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            Compilación firmada y verificada de **App Estudio** (${{ github.ref_name }}) con el **paquete demo** (cultura general y programación con Kotlin y Git).
+
+            ### Instalación
+            1. Descarga `app-estudio-${{ github.ref_name }}.apk`.
+            2. Ábrelo en tu dispositivo Android (7.0 o superior) y habilita la instalación desde fuentes desconocidas para tu navegador o gestor de archivos.
+
+            ### Verificación de integridad y firma
+            - **SHA-256 del APK (`SHA256SUMS.txt`):** `${{ env.APK_SHA256 }}`
+            - **Huella SHA-256 del certificado (`apksigner`):** `${{ env.CERT_SHA256 }}`
+
+            ### Usar tu propio temario
+            Este APK incluye solo el paquete de demostración. Para compilar con tu propio programa de estudio o usar la app como base para otra materia, revisa [`README.md`](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/README.md).

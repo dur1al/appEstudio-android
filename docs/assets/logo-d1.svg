@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 22 64 64" width="128" height="128" role="img" aria-label="Logo d1">
+  <circle cx="54" cy="54" r="31.5" fill="#FFFFFF"/>
+  <circle cx="54" cy="54" r="29.5" fill="none" stroke="#00703C" stroke-width="4"/>
+  <circle cx="45.5" cy="59.5" r="9.5" fill="none" stroke="#0B1A10" stroke-width="6.5"/>
+  <rect x="52" y="36" width="6.5" height="36" fill="#0B1A10"/>
+  <path d="M65.5,40h6.5v32h-6.5zM65.5,40L61,44.5L63.8,47.3L65.5,45.6Z" fill="#00703C"/>
+</svg>

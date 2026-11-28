@@ -1,0 +1,16 @@
+# Sin pull requests automáticos de versiones: las dependencias se actualizan a mano
+# y con calma. Las alertas de seguridad de GitHub siguen activas
+# porque no dependen de este archivo.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0

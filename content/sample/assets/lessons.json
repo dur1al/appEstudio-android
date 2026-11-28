@@ -1,0 +1,51 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "program": "demo-programacion",
+      "title": "val, var y null",
+      "category": "Kotlin",
+      "summary": "Cómo Kotlin evita los NullPointerException desde el compilador.",
+      "content": "val declara una referencia de solo lectura; var, una que se puede reasignar.\nUn tipo sin signo de interrogación nunca es null: String siempre tiene un valor.\nString? admite null, y para usarlo hay que decidir qué pasa si falta: ?. para seguir solo si existe, ?: para dar un valor por defecto.\n!! fuerza el acceso y lanza una excepción si el valor es null: úsalo solo cuando puedas probar que no lo es.",
+      "keyTips": [
+        "Prefiere val: cambia a var solo si de verdad reasignas.",
+        "Si escribes !! más de una vez en una función, revisa el diseño."
+      ]
+    },
+    {
+      "id": 2,
+      "program": "demo-programacion",
+      "title": "Del cambio al commit",
+      "category": "Git",
+      "summary": "Las tres zonas de Git y los comandos que mueven los cambios entre ellas.",
+      "content": "El directorio de trabajo tiene tus archivos tal como los editas.\nEl área de preparación (staging) guarda lo que entrará en el próximo commit: se llena con git add.\nEl historial guarda los commits: git commit toma lo preparado y lo registra con un hash.\ngit status muestra en qué zona está cada cambio; git diff, las diferencias sin preparar, y git diff --staged, las preparadas.",
+      "keyTips": [
+        "Un commit, un cambio: si el mensaje necesita una \"y\", probablemente son dos.",
+        "Revisa git diff --staged antes de cada commit."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "program": "demo-programacion",
+      "isTrue": true,
+      "text": "El operador ?: de Kotlin entrega un valor por defecto cuando la expresión de la izquierda es null.",
+      "explanation": "Se llama operador Elvis: nombre ?: \"Sin nombre\" devuelve el texto si nombre es null."
+    },
+    {
+      "id": 2,
+      "program": "demo-programacion",
+      "isTrue": false,
+      "text": "git add registra los cambios en el historial del repositorio.",
+      "explanation": "git add los deja en el área de preparación. Entran al historial recién con git commit."
+    },
+    {
+      "id": 3,
+      "program": "demo-programacion",
+      "isTrue": true,
+      "text": "git diff --staged muestra lo que entrará en el próximo commit.",
+      "explanation": "Compara el área de preparación con el último commit."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# Paquetes de contenido propios. El repositorio solo versiona el demo de content/sample/
+# y el ejemplo de content/examples/os10-cctv/ (ver README.md).
+/private-content/
+/content-private/
+/content/local/
+
+# Firma, claves y secretos
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem
+*.der
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+play-store-credentials*.json
+service-account*.json
+
+# Configuración local de la máquina
+local.properties
+/.gradle/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Salidas de compilación
+build/
+/app/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.idsig
+output-metadata.json
+*.hprof
+*.bundle
+hs_err_pid*.log
+replay_pid*.log
+
+# IDEs y editores (se conserva el estilo de código compartido)
+.idea/*
+!.idea/codeStyles/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.fleet/
+*.swp
+*~
+
+# Python (herramientas auxiliares)
+__pycache__/
+*.py[cod]
+.venv/
+play_store_assets/
+
+# Sistema operativo
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

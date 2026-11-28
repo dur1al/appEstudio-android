@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Auto Backup para Android 6 a 11 (API 23-30). Mismo alcance que data_extraction_rules.xml:
+    solo el progreso del usuario (base Room y preferencias DataStore).
+-->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="file" path="datastore/app_settings.preferences_pb" />
+</full-backup-content>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12+ (API 31): qué se respalda en la nube y qué se copia al cambiar de teléfono.
+    Solo se guarda el progreso del usuario: la base Room completa (incluido su archivo WAL) y las
+    preferencias DataStore. No hay cuentas ni servidor propio: el respaldo lo gestiona Android con
+    la cuenta del dispositivo.
+    Mantener sincronizado con backup_rules.xml (API 30 o anterior).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="file" path="datastore/app_settings.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="file" path="datastore/app_settings.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>

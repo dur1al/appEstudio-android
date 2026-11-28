@@ -1,0 +1,18 @@
+name: Propuesta
+description: Una mejora o funcionalidad nueva
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Qué necesidad no está cubierta hoy.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Cómo lo resolverías. Si afecta al formato de contenido, indica qué campos cambian.
+    validations:
+      required: true

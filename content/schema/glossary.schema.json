@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dur1al/appEstudio-android/main/content/schema/glossary.schema.json",
+  "title": "Glosario",
+  "description": "Archivo glossary.json (opcional). Arreglo de términos; se reemplaza completo en cada sincronización.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["term", "definition", "category"],
+    "properties": {
+      "term": { "description": "Único en todo el paquete.", "type": "string", "minLength": 1 },
+      "definition": { "type": "string", "minLength": 1 },
+      "category": { "description": "Texto libre que agrupa los términos en pantalla.", "type": "string", "minLength": 1 },
+      "program": {
+        "description": "id del programa donde aparece. Sin este campo, el término se muestra en todos.",
+        "type": "string"
+      }
+    }
+  }
+}
