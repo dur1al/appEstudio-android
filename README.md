@@ -12,6 +12,15 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.2">
 </p>
 
+<p align="center">
+  <a href="https://github.com/dur1al/appEstudio-android/releases/download/v1.0.0/app-estudio-v1.0.0.apk"><img src="https://img.shields.io/badge/Descargar_APK-v1.0.0-1B7F3B?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK v1.0.0"></a>
+</p>
+
+<p align="center">
+  <a href="#descargar-y-probar-apk">Instalación y verificación</a> ·
+  <a href="https://github.com/dur1al/appEstudio-android/releases/latest">Última versión</a>
+</p>
+
 **App Estudio** es una aplicación base Android **offline-first** para estudiar mediante afirmaciones de verdadero o falso, sin cuentas, sin publicidad, sin analítica y sin permiso de internet.
 
 Nació para preparar el examen de guardia de seguridad OS-10 y operador CCTV en Chile; después se desacopló completamente el temario del código. Hoy funciona como una **plantilla y motor de estudio reutilizable**: cualquier materia, examen o certificación se define en archivos JSON externos elegidos al compilar, sin tocar Kotlin ni `strings.xml`.
@@ -22,8 +31,24 @@ Nació para preparar el examen de guardia de seguridad OS-10 y operador CCTV en 
 
 El APK publicado en GitHub Releases compila con el **paquete de demostración** (`42` preguntas repartidas en Cultura general y Programación con Kotlin y Git, `10` términos de glosario y `2` lecciones) para que puedas instalarla y recorrer todas las pantallas de inmediato.
 
-1. Descarga `app-estudio-v*.apk` y `SHA256SUMS.txt` desde la [última versión en GitHub Releases](https://github.com/dur1al/appEstudio-android/releases/latest).
-2. Ábrelo en tu dispositivo Android (**7.0 / API 24 o superior**) y habilita la instalación desde el navegador o gestor de archivos.
+| Archivo | Enlace |
+| --- | --- |
+| APK v1.0.0 (1,9 MB, Android 7.0 / API 24 o superior) | [`app-estudio-v1.0.0.apk`](https://github.com/dur1al/appEstudio-android/releases/download/v1.0.0/app-estudio-v1.0.0.apk) |
+| Suma SHA-256 de la última versión | [`SHA256SUMS.txt`](https://github.com/dur1al/appEstudio-android/releases/latest/download/SHA256SUMS.txt) |
+| Notas y versiones anteriores | [GitHub Releases](https://github.com/dur1al/appEstudio-android/releases) |
+
+1. Descarga el APK. Si existe una [versión más reciente](https://github.com/dur1al/appEstudio-android/releases/latest), descarga desde ahí el APK y su `SHA256SUMS.txt`.
+2. [Verifica su integridad](#verificación-de-integridad-y-firma).
+3. Ábrelo en tu dispositivo Android y habilita la instalación desde el navegador o gestor de archivos.
+
+Descarga el APK solo desde este repositorio.
+
+### Actualizar
+
+La app no tiene permiso de internet, así que no avisa de versiones nuevas. Para recibir el aviso, en GitHub usa **Watch → Custom → Releases**.
+
+- Instala el APK nuevo encima del anterior, sin desinstalar: con la misma firma, Android conserva el progreso.
+- Si tienes instalada una compilación propia firmada con otra clave (por ejemplo, con `installDebug`), Android rechaza el APK publicado. Hay que desinstalar primero, lo que **borra el progreso local**.
 
 ### Verificación de integridad y firma
 
@@ -35,11 +60,18 @@ Get-FileHash .\app-estudio-v1.0.0.apk -Algorithm SHA256
 ```
 
 ```bash
-# Linux / macOS
+# Linux
 sha256sum -c SHA256SUMS.txt
+
+# macOS
+shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Para comprobar el certificado de firma con `apksigner` (`apksigner verify --print-certs`):
+Para comprobar el certificado de firma, usa `apksigner` (incluido en `build-tools` del Android SDK):
+
+```bash
+apksigner verify --print-certs app-estudio-v1.0.0.apk
+```
 
 ```text
 Huella SHA-256 esperada del certificado de release:
