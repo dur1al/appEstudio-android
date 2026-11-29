@@ -34,7 +34,7 @@ El APK publicado en GitHub Releases compila con el **paquete de demostración** 
 | Archivo | Enlace |
 | --- | --- |
 | APK v1.0.0 (1,9 MB, Android 7.0 / API 24 o superior) | [`app-estudio-v1.0.0.apk`](https://github.com/dur1al/appEstudio-android/releases/download/v1.0.0/app-estudio-v1.0.0.apk) |
-| Suma SHA-256 de la última versión | [`SHA256SUMS.txt`](https://github.com/dur1al/appEstudio-android/releases/latest/download/SHA256SUMS.txt) |
+| Suma SHA-256 de v1.0.0 | [`SHA256SUMS.txt`](https://github.com/dur1al/appEstudio-android/releases/download/v1.0.0/SHA256SUMS.txt) |
 | Notas y versiones anteriores | [GitHub Releases](https://github.com/dur1al/appEstudio-android/releases) |
 
 1. Descarga el APK. Si existe una [versión más reciente](https://github.com/dur1al/appEstudio-android/releases/latest), descarga desde ahí el APK y su `SHA256SUMS.txt`.
